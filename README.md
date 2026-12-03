@@ -63,3 +63,9 @@ README.md               this file
 - Side view: adjustable panel scale, drag rooms and floors, drag floor/room height, labels move beside small rooms.
 - Floors: panel height has an adjustable minimum; middle floors cannot be removed on their own; stairs are offered when a floor is added.
 - Wall materials: Wooden, Stone, Metal, Glass, Japanese-Style, Futuristic, Ancient per base, floor or room.
+
+### Custom Base: palette and 3D update
+- Dark app layout with a light-mode toggle.
+- Palette with the in-game categories (Production, Pal, Storage, Food, Infrastructure, Lighting, Foundations, Defenses, Furniture, Other), search, and the seven structure sets.
+- Multi-select (drag a box, Shift+click, Ctrl+A), Rotate, Copy and Paste onto the active floor, floor stepper, build summary.
+- 3D isometric tab with rotation and floor spacing.
