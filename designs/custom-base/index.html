@@ -4,8 +4,8 @@
 <title>MegaBase Builder: Custom Base</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a1219;--bg2:#0e1822;--sf:#121f2b;--sf2:#182a39;--ink:#e8f1f5;--mu:#93aab6;--ln:#253b4b;--acc:#43d6c2;--onacc:#04202a;--gold:#ffcf4d;--mine:#ff9a4d;--breed:#ff6fa5;--cook:#4be38a;--stor:#6f9bff;--hub:#ffd23f;--rest:#c79bff;--walk:#4fe0d6;--earth:#b8924f;--bad:#ff7b80;box-sizing:border-box;color-scheme:dark}
-:root[data-theme="light"]{--bg:#eef4f2;--bg2:#e4edea;--sf:#ffffff;--sf2:#f3f8f6;--ink:#0b2630;--mu:#456068;--ln:#bcd0cc;--acc:#0b8a8f;--onacc:#ffffff;--gold:#a87000;--mine:#d9480f;--breed:#d1155f;--cook:#12922f;--stor:#2447d6;--hub:#d9a000;--rest:#7b3fb8;--walk:#0b8a8f;--earth:#8a6a3a;--bad:#c0262d;color-scheme:light}
+:root{--bg:#0a1219;--bg2:#0e1822;--sf:#121f2b;--sf2:#182a39;--ink:#e8f1f5;--mu:#93aab6;--ln:#253b4b;--acc:#43d6c2;--onacc:#04202a;--gold:#ffcf4d;--mine:#ff9a4d;--breed:#ff6fa5;--cook:#4be38a;--stor:#6f9bff;--hub:#ffd23f;--rest:#c79bff;--walk:#4fe0d6;--earth:#b8924f;--other:#93aab6;--arch:#ffd23f;--bad:#ff7b80;box-sizing:border-box;color-scheme:dark}
+:root[data-theme="light"]{--bg:#eef4f2;--bg2:#e4edea;--sf:#ffffff;--sf2:#f3f8f6;--ink:#0b2630;--mu:#456068;--ln:#bcd0cc;--acc:#0b8a8f;--onacc:#ffffff;--gold:#a87000;--mine:#d9480f;--breed:#d1155f;--cook:#12922f;--stor:#2447d6;--hub:#d9a000;--rest:#7b3fb8;--walk:#0b8a8f;--earth:#8a6a3a;--other:#456068;--arch:#d9a000;--bad:#c0262d;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:radial-gradient(1100px 480px at 8% -8%,rgba(67,214,194,.10),transparent 60%),radial-gradient(900px 420px at 100% 0,rgba(111,155,255,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
@@ -66,6 +66,16 @@ svg .sm{font-size:10px;fill:var(--mu)}svg .al{text-anchor:start}svg .ar{text-anc
 svg .dc{stroke:none}
 .hint{color:var(--mu);font-size:.85rem;font-weight:500}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;font-weight:600;margin-top:10px;color:var(--mu)}
+.legend label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.legend input[type=color]{width:20px;height:20px;padding:0;border:1px solid var(--ln);border-radius:5px;background:none;cursor:pointer}
+.legend .lh{flex-basis:100%;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.legend svg{border-radius:3px;border:1px solid var(--ln);display:block}
+.legend .rs{font-size:.78rem;padding:3px 8px;margin-left:auto}
+.splist{max-height:124px;overflow-y:auto;border:1px solid var(--ln);border-radius:9px;background:var(--bg);margin-bottom:6px}
+.sp{display:flex;align-items:center;gap:8px;width:100%;height:31px;padding:0 10px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;text-align:left}
+.sp:last-child{border-bottom:0}.sp:hover{background:var(--sf2)}
+.sp i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.sp.on{background:var(--acc);color:var(--onacc)}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .grid2 .wide{grid-column:1/-1}.grid2 input,.grid2 select{width:100%}
@@ -189,6 +199,7 @@ header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bo
 <button class="b" id="fitB" type="button">Fit</button>
 <label class="chk"><input type="checkbox" id="gridT" checked> Grid</label>
 <label class="chk"><input type="checkbox" id="ghostT" checked> Floors above and below</label>
+<label class="chk"><input type="checkbox" id="texT" checked> Material textures</label>
 </div>
 <div class="hint" id="toolHint" style="margin-bottom:8px"></div>
 <div id="cvwrap"><svg id="cv" role="img" aria-label="Top-down base plan"></svg></div>
@@ -299,7 +310,7 @@ const num=(v,d)=>{v=Math.round(Number(v));return Number.isFinite(v)?v:d};
 const gid=x=>/^[\w-]{1,24}$/.test(String(x))?String(x):uid();
 const trunc=(s,n)=>s.length>n?s.slice(0,Math.max(3,Math.floor(n)-1))+'…':s;
 
-const TYPES={mine:['Mining & Crafting','--mine'],breed:['Breeding','--breed'],cook:['Cooking & Farming','--cook'],stor:['Misc & Storage','--stor'],hub:['Hub / Tower','--hub'],rest:['Rest / Living','--rest'],walk:['Walkway','--walk'],arch:['Archway / opening','--hub'],other:['Other','--mu']};
+const TYPES={mine:['Mining & Crafting','--mine'],breed:['Breeding','--breed'],cook:['Cooking & Farming','--cook'],stor:['Misc & Storage','--stor'],hub:['Hub / Tower','--hub'],rest:['Rest / Living','--rest'],walk:['Walkway','--walk'],arch:['Archway / opening','--arch'],other:['Other','--other']};
 const MATS={wood:['Wooden','Lv 2','Wood','#8d5a2b'],stone:['Stone','Lv 19','Stone','#8a96a0'],metal:['Metal','Lv 30','Stone and Ingot','#5f86ad'],glass:['Glass','Lv 45','Stone and Paldium Fragment','#2fc4f2'],japanese:['Japanese-Style','Lv 49','Hardwood','#d0544a'],future:['Futuristic (Clean)','Lv 62','Polymer','#9a73e8'],ancient:['Ancient','Lv 67','Soralite Ingot','#d9a92f']};
 /* Palette categories follow the in-game build menu. Footprints default to 1 x 1 and can be edited per object. */
 const CATS=[['prod','Production','#ff9a4d','⚒️'],['pal','Pal','#ff6fa5','🐾'],['stor','Storage','#6f9bff','📦'],['food','Food','#4be38a','🍲'],['infra','Infrastructure','#c79bff','⚡'],['light','Lighting','#ffd23f','💡'],['found','Foundations','#4fe0d6','▦'],['def','Defenses','#ff7b80','🛡️'],['furn','Furniture','#d9a066','🪑'],['other','Other','#9fb3c8','✦'],['deco','Foliage and decor','#7bd88f','🌿']];
@@ -352,7 +363,7 @@ function load(){
  if(!S.cur||!S.bases[S.cur])S.cur=Object.keys(S.bases)[0]}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const B=()=>S.bases[S.cur];
-const U={ms:[],hover:null,box:null,rot:0,q:'',openCat:{found:true},clip:null,iso:{rot:0,gap:1,items:true,z:1},tab:'plan',tool:'select',floor:null,sel:null,armed:'',zoom:24,fit:true,grid:true,ghost:true,newType:'other',view:{axis:'front',slice:false,pos:0,show:'all',eq:false,vz:0,z:0},drag:null,sd:null,prompt:null,draft:null,hist:{u:[],r:[]}};
+const U={ms:[],hover:null,box:null,rot:0,q:'',openCat:{found:true},clip:null,iso:{rot:0,gap:1,items:true,z:1},tab:'plan',tool:'select',floor:null,sel:null,armed:'',zoom:24,fit:true,grid:true,ghost:true,tex:true,newType:'other',view:{axis:'front',slice:false,pos:0,show:'all',eq:false,vz:0,z:0},drag:null,sd:null,prompt:null,draft:null,hist:{u:[],r:[]}};
 const fl=(b,id)=>b.floors.find(f=>f.id===id);
 const matKey=(b,r)=>r.mat||(fl(b,r.floor)||{}).mat||b.mat||'glass';
 const asc=b=>b.floors.slice().sort((a,c)=>a.level-c.level);
@@ -389,20 +400,41 @@ const layerOf=d=>{const it=DI[d.item];if(!it)return 2;return it.cat=='found'?(it
 const decorOn=(b,f)=>b.decor.map((d,i)=>[layerOf(d),i,d]).filter(x=>x[2].floor==f).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(x=>x[2]);
 const edgeXY=(px,py,pw,ph,r)=>[[px,py,px+pw,py],[px+pw,py,px+pw,py+ph],[px,py+ph,px+pw,py+ph],[px,py,px,py+ph]][((r%4)+4)%4];
 const EMO="font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+
+/* ---------- material textures and user colours ---------- */
+const MATD={};Object.keys(MATS).forEach(k=>MATD[k]=MATS[k][3]);
+const CKEY='megabase:colors';let COL={types:{},mats:{}};
+function applyColors(){const rs=document.documentElement.style;Object.keys(TYPES).forEach(t=>{const v=COL.types[t];if(v)rs.setProperty(TYPES[t][1],v);else rs.removeProperty(TYPES[t][1])});Object.keys(MATS).forEach(k=>{MATS[k][3]=COL.mats[k]||MATD[k]})}
+function loadColors(){try{const r=JSON.parse(localStorage.getItem(CKEY)||'null'),ok=v=>typeof v=='string'&&/^#[0-9a-f]{6}$/i.test(v);if(r){Object.keys(TYPES).forEach(t=>{if(ok(r.types&&r.types[t]))COL.types[t]=r.types[t]});Object.keys(MATS).forEach(k=>{if(ok(r.mats&&r.mats[k]))COL.mats[k]=r.mats[k]})}}catch(e){}applyColors()}
+function saveColors(){try{localStorage.setItem(CKEY,JSON.stringify(COL))}catch(e){}}
+function typeHex(t){return COL.types[t]||getComputedStyle(document.documentElement).getPropertyValue(TYPES[t][1]).trim()||'#888888'}
+/* tile-sized pattern for a material; t is the tile size in pixels */
+function matPat(id,k,t){const c=MATS[k][3],sw=Math.max(.8,t*.06),a=`stroke="${c}" stroke-width="${sw}" fill="none" stroke-linecap="round"`;let g='';
+ if(k=='wood')g=`<path d="M0 ${t/3}H${t}M0 ${2*t/3}H${t}M${t*.55} 0V${t/3}M${t*.2} ${t/3}V${2*t/3}M${t*.75} ${2*t/3}V${t}" ${a} stroke-opacity=".7"/>`;
+ else if(k=='stone')g=`<path d="M0 ${t/2}H${t}M${t/2} 0V${t/2}M0 ${t/2}V${t}M${t} ${t/2}V${t}" ${a} stroke-opacity=".75"/>`;
+ else if(k=='metal')g=`<path d="M0 ${t}L${t} 0" ${a} stroke-opacity=".6"/><circle cx="${t*.2}" cy="${t*.2}" r="${Math.max(.9,t*.06)}" fill="${c}"/><circle cx="${t*.8}" cy="${t*.8}" r="${Math.max(.9,t*.06)}" fill="${c}"/>`;
+ else if(k=='glass')g=`<rect width="${t}" height="${t}" fill="#fff" fill-opacity=".07"/><path d="M${t*.05} ${t*.75}L${t*.75} ${t*.05}M${t*.4} ${t*.95}L${t*.95} ${t*.4}" stroke="#fff" stroke-opacity=".7" stroke-width="${sw*1.2}" fill="none" stroke-linecap="round"/><path d="M${t*.15} ${t*.9}L${t*.9} ${t*.15}" ${a} stroke-opacity=".5"/>`;
+ else if(k=='japanese')g=`<path d="M${t/2} 0V${t}M0 ${t/2}H${t}" ${a} stroke-opacity=".8"/><rect x="${sw/2}" y="${sw/2}" width="${t-sw}" height="${t-sw}" ${a} stroke-opacity=".45"/>`;
+ else if(k=='future')g=`<circle cx="${t*.2}" cy="${t*.2}" r="${Math.max(.9,t*.06)}" fill="${c}"/><path d="M${t*.2} ${t*.2}H${t*.6}V${t*.8}H${t}" ${a} stroke-opacity=".7"/>`;
+ else g=`<path d="M0 ${t*.75}L${t*.5} ${t*.3}L${t} ${t*.75}M0 ${t*.35}L${t*.5} ${t*.0}" ${a} stroke-opacity=".75"/>`;
+ return`<pattern id="${id}" width="${t}" height="${t}" patternUnits="userSpaceOnUse"><rect width="${t}" height="${t}" fill="${c}" fill-opacity=".16"/>${g}</pattern>`}
+const matDefs=t=>Object.keys(MATS).map(k=>matPat('pm-'+k,k,t)).join('');
+function matSwatch(k){return`<svg width="22" height="16" aria-hidden="true"><defs>${matPat('lg-'+k,k,8)}</defs><rect width="22" height="16" fill="var(--bg)"/><rect width="22" height="16" fill="url(#lg-${k})"/></svg>`}
+const texOn=it=>U.tex&&it&&it.cat=='found'&&MATS[it.mat];
 function objSVG(d,z,X,Y){
  const it=DI[d.item];if(!it)return'';const w=d.w||1,h=d.h||1,px=X(d.x),py=Y(d.y),pw=w*z,ph=h*z,r=((d.rot||0)%4+4)%4,col=it.cat=='found'?MATS[it.mat][3]:CAT[it.cat][2],th=Math.max(3,z*.2),E=edgeXY(px,py,pw,ph,r);
- const ln=(a,sw,ex)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${col}" stroke-width="${sw}" ${ex||''}/>`,rc=(op)=>`<rect x="${px+1}" y="${py+1}" width="${pw-2}" height="${ph-2}" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="1.5"/>`;
+ const ln=(a,sw,ex)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${col}" stroke-width="${sw}" ${ex||''}/>`,core=(a,sw,it2)=>{if(!U.tex||!it2||!MATS[it2.mat])return'';const m=it2.mat,g=m=='glass',da={wood:'',stone:`${z*.3} ${z*.1}`,metal:`1.5 ${z*.12}`,glass:'',japanese:`${z*.5} ${z*.1}`,future:`${z*.1} ${z*.1}`,ancient:`${z*.12} ${z*.16}`}[m];return`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${g?'#fff':'var(--bg)'}" stroke-opacity="${g?.75:.6}" stroke-width="${Math.max(1,sw*.34)}" ${da?`stroke-dasharray="${da}"`:''}/>`},rc=(op)=>`<rect x="${px+1}" y="${py+1}" width="${pw-2}" height="${ph-2}" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="1.5"/>`;
  let s='';
  if(it.cat=='found'){const sh=it.shape;
-  if(sh=='found')s=rc(.3);
-  else if(sh=='tfound'){const Q=[[px,py],[px+pw,py],[px+pw,py+ph],[px,py+ph]],pts=[Q[r],Q[(r+1)%4],Q[(r+3)%4]];s=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${col}" fill-opacity=".3" stroke="${col}" stroke-width="1.5"/>`}
-  else if(sh=='wall')s=ln(E,th);
+  if(sh=='found')s=rc(.3)+(texOn(it)?`<rect x="${px+1}" y="${py+1}" width="${pw-2}" height="${ph-2}" fill="url(#pm-${it.mat})"/>`:'');
+  else if(sh=='tfound'){const Q=[[px,py],[px+pw,py],[px+pw,py+ph],[px,py+ph]],pts=[Q[r],Q[(r+1)%4],Q[(r+3)%4]];s=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${col}" fill-opacity=".3" stroke="${col}" stroke-width="1.5"/>`+(texOn(it)?`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="url(#pm-${it.mat})"/>`:'')}
+  else if(sh=='wall')s=ln(E,th)+core(E,th,it);
   else if(sh=='win')s=ln(E,th,'stroke-opacity=".4"')+ln(E,th*.55,`stroke-dasharray="${z*.3} ${z*.2}"`);
   else if(sh=='door'){const q=.3,dx=E[2]-E[0],dy=E[3]-E[1];s=ln([E[0],E[1],E[0]+dx*q,E[1]+dy*q],th)+ln([E[2]-dx*q,E[3]-dy*q,E[2],E[3]],th)}
   else if(sh=='tri')s=ln(E,th,`stroke-dasharray="${z*.45} ${z*.15}"`);
-  else if(sh=='diag')s=ln(r%2?[px+pw,py,px,py+ph]:[px,py,px+pw,py+ph],th);
-  else if(sh=='roof'){s=rc(.14);for(let i=1;i<4;i++)s+=`<line x1="${px}" y1="${py+ph*i/4}" x2="${px+pw*i/4}" y2="${py}" stroke="${col}" stroke-opacity=".6"/>`}
-  else if(sh=='stairs'){s=rc(.2);const v=r%2==0;for(let i=1;i<5;i++)s+=v?`<line x1="${px}" x2="${px+pw}" y1="${py+ph*i/5}" y2="${py+ph*i/5}" stroke="${col}" stroke-opacity=".7"/>`:`<line y1="${py}" y2="${py+ph}" x1="${px+pw*i/5}" x2="${px+pw*i/5}" stroke="${col}" stroke-opacity=".7"/>`;if(z>=14)s+=`<text x="${px+pw/2}" y="${py+ph/2+4}">${['↑','→','↓','←'][r]}</text>`}
+  else if(sh=='diag'){const D=r%2?[px+pw,py,px,py+ph]:[px,py,px+pw,py+ph];s=ln(D,th)+core(D,th,it)}
+  else if(sh=='roof'){s=rc(.14)+(texOn(it)?`<rect x="${px+1}" y="${py+1}" width="${pw-2}" height="${ph-2}" fill="url(#pm-${it.mat})"/>`:'');for(let i=1;i<4;i++)s+=`<line x1="${px}" y1="${py+ph*i/4}" x2="${px+pw*i/4}" y2="${py}" stroke="${col}" stroke-opacity=".6"/>`}
+  else if(sh=='stairs'){s=rc(.2)+(texOn(it)?`<rect x="${px+1}" y="${py+1}" width="${pw-2}" height="${ph-2}" fill="url(#pm-${it.mat})"/>`:'');const v=r%2==0;for(let i=1;i<5;i++)s+=v?`<line x1="${px}" x2="${px+pw}" y1="${py+ph*i/5}" y2="${py+ph*i/5}" stroke="${col}" stroke-opacity=".7"/>`:`<line y1="${py}" y2="${py+ph}" x1="${px+pw*i/5}" x2="${px+pw*i/5}" stroke="${col}" stroke-opacity=".7"/>`;if(z>=14)s+=`<text x="${px+pw/2}" y="${py+ph/2+4}">${['↑','→','↓','←'][r]}</text>`}
   else if(sh=='pillar')s=`<circle cx="${px+pw/2}" cy="${py+ph/2}" r="${Math.max(3,z*.22)}" fill="${col}"/>`;
   else if(sh=='fence')s=ln(E,Math.max(2,z*.1),`stroke-dasharray="${z*.25} ${z*.12}"`);
  }else{
@@ -414,7 +446,7 @@ const selKeys=()=>new Set((U.ms.length?U.ms:(U.sel?[U.sel]:[])).map(q=>q.k+':'+q
 function renderPlan(){
  const b=B(),z=U.zoom,W=b.w,H=b.h,cv=$('#cv'),X=t=>M+t*z,Y=t=>M+t*z,SK=selKeys();
  cv.setAttribute('width',W*z+2*M);cv.setAttribute('height',H*z+2*M);cv.setAttribute('viewBox',`0 0 ${W*z+2*M} ${H*z+2*M}`);
- let h=`<defs><pattern id="g1" x="${M}" y="${M}" width="${z}" height="${z}" patternUnits="userSpaceOnUse"><path d="M${z} 0V${z}M0 ${z}H${z}" fill="none" stroke="var(--ln)" stroke-width=".8"/></pattern><pattern id="g5" x="${M}" y="${M}" width="${5*z}" height="${5*z}" patternUnits="userSpaceOnUse"><path d="M${5*z} 0V${5*z}M0 ${5*z}H${5*z}" fill="none" stroke="var(--mu)" stroke-opacity=".5" stroke-width="1"/></pattern></defs>`;
+ let h=`<defs><pattern id="g1" x="${M}" y="${M}" width="${z}" height="${z}" patternUnits="userSpaceOnUse"><path d="M${z} 0V${z}M0 ${z}H${z}" fill="none" stroke="var(--ln)" stroke-width=".8"/></pattern><pattern id="g5" x="${M}" y="${M}" width="${5*z}" height="${5*z}" patternUnits="userSpaceOnUse"><path d="M${5*z} 0V${5*z}M0 ${5*z}H${5*z}" fill="none" stroke="var(--mu)" stroke-opacity=".5" stroke-width="1"/></pattern>${matDefs(Math.max(6,z))}</defs>`;
  h+=`<rect x="${M}" y="${M}" width="${W*z}" height="${H*z}" fill="var(--sf)" stroke="var(--mu)" stroke-width="1.5"/>`;
  if(U.grid)h+=`<rect x="${M}" y="${M}" width="${W*z}" height="${H*z}" fill="url(#g1)"/><rect x="${M}" y="${M}" width="${W*z}" height="${H*z}" fill="url(#g5)"/>`;
  for(let i=0;i<=W;i+=5)h+=`<text x="${X(i)}" y="${M-9}" class="sm">${i}</text>`;
@@ -424,8 +456,8 @@ function renderPlan(){
  if(U.ghost)[[fs[ix-1],'6 4'],[fs[ix+1],'2 3']].forEach(([f,da])=>{if(f)b.rooms.filter(r=>r.floor==f.id).forEach(r=>h+=`<rect x="${X(r.x)}" y="${Y(r.y)}" width="${r.w*z}" height="${r.h*z}" fill="none" stroke="var(--mu)" stroke-dasharray="${da}" stroke-width="1.5" opacity=".75" pointer-events="none"/>`)});
  b.rooms.filter(r=>r.floor==U.floor).forEach(r=>{const c=`var(${TYPES[r.type][1]})`,sel=SK.has('room:'+r.id),arch=r.type=='arch';
   h+=`<rect x="${X(r.x)+1}" y="${Y(r.y)+1}" width="${r.w*z-2}" height="${r.h*z-2}" rx="${r.round?Math.min(r.w,r.h)*z*.28:3}" fill="${c}" fill-opacity="${arch?.14:.3}" stroke="${c}" stroke-width="${sel?4:2.2}"${arch?' stroke-dasharray="5 3"':''}/>`;
-  if(!arch&&r.w*z>12&&r.h*z>12)h+=`<rect x="${X(r.x)+4}" y="${Y(r.y)+4}" width="${r.w*z-8}" height="${r.h*z-8}" rx="${r.round?Math.min(r.w,r.h)*z*.24:2}" fill="none" stroke="${MATS[matKey(b,r)][3]}" stroke-width="2" pointer-events="none"/>`;
-  if(r.w*z>=44&&r.h*z>=28){const cx=X(r.x+r.w/2),cy=Y(r.y+r.h/2),f=fl(b,r.floor);h+=`<text x="${cx}" y="${cy-2}">${esc(trunc(r.name,r.w*z/6.8))}</text>`;if(r.h*z>=44)h+=`<text x="${cx}" y="${cy+12}" class="sm">${r.w} × ${r.h} · ${r.hp||f.height} panels${r.w*z>=150?' · '+MATS[matKey(b,r)][0]:''}</text>`}});
+  if(!arch&&r.w*z>12&&r.h*z>12)h+=`<rect x="${X(r.x)+4}" y="${Y(r.y)+4}" width="${r.w*z-8}" height="${r.h*z-8}" rx="${r.round?Math.min(r.w,r.h)*z*.24:2}" fill="${U.tex?`url(#pm-${matKey(b,r)})`:'none'}" stroke="${MATS[matKey(b,r)][3]}" stroke-width="2" pointer-events="none"/>`;
+  if(r.w*z>=44&&r.h*z>=28){const cx=X(r.x+r.w/2),cy=Y(r.y+r.h/2),f=fl(b,r.floor);h+=`<text x="${cx}" y="${cy-2}">${esc(trunc(r.name,r.w*z/6.8))}</text>`;if(r.h*z>=44&&r.w*z>=60)h+=`<text x="${cx}" y="${cy+12}" class="sm">${r.w*z>=130?`${r.w} × ${r.h} · ${r.hp||f.height} panels${r.w*z>=190?' · '+MATS[matKey(b,r)][0]:''}`:`${r.w} × ${r.h}`}</text>`}});
  b.stairs.forEach(s=>{const sf=stairFloors(b,s);if(s.from!=U.floor&&s.to!=U.floor)return;const upperHere=sf&&sf.hi.id==U.floor,sel=SK.has('stair:'+s.id);
   h+=`<rect x="${X(s.x)+1}" y="${Y(s.y)+1}" width="${s.w*z-2}" height="${s.h*z-2}" fill="var(--ink)" fill-opacity="${upperHere?.07:.2}" stroke="var(--ink)" stroke-width="${sel?4:2}"${upperHere?' stroke-dasharray="4 3"':''}/>`;
   if(z>=8){const vert=s.dir=='N'||s.dir=='S',n=vert?s.h:s.w;for(let i=1;i<n;i++)h+=vert?`<line x1="${X(s.x)}" x2="${X(s.x+s.w)}" y1="${Y(s.y+i)}" y2="${Y(s.y+i)}" stroke="var(--ink)" stroke-opacity=".4" pointer-events="none"/>`:`<line y1="${Y(s.y)}" y2="${Y(s.y+s.h)}" x1="${X(s.x+i)}" x2="${X(s.x+i)}" stroke="var(--ink)" stroke-opacity=".4" pointer-events="none"/>`}
@@ -587,13 +619,14 @@ function propsClick(e){
 /* ---------- palette and placed objects ---------- */
 function renderPalette(){
  const q=U.q.trim().toLowerCase(),sc=$('#palette').scrollTop;
- let h=`<div class="pal-h">Spaces</div><div class="chips">${Object.keys(TYPES).map(t=>`<button class="chip" type="button" data-space="${t}" style="--c:var(${TYPES[t][1]})">${TYPES[t][0]}</button>`).join('')}</div><div class="hint" style="margin-bottom:8px">Pick a space type, then drag on the grid to build it.</div><div class="pal-h">Buildables</div>`;
+ const sl=($('#palList .splist')||{}).scrollTop||0;
+ let h=`<div class="pal-h">Suggested spaces</div><div class="splist" role="group" aria-label="Suggested spaces, scroll for more">${Object.keys(TYPES).map(t=>`<button class="sp" type="button" data-space="${t}" aria-pressed="false" style="--c:var(${TYPES[t][1]})"><i></i>${TYPES[t][0]}</button>`).join('')}</div><div class="hint" style="margin-bottom:8px">Scroll for more. Pick one, then drag on the grid to build it.</div><div class="pal-h">Buildables</div>`;
  let any=false;
  CATS.forEach(c=>{const items=CATALOG.filter(i=>i.cat==c[0]&&(!q||i.name.toLowerCase().includes(q)||c[1].toLowerCase().includes(q)));if(!items.length)return;any=true;
   h+=`<details class="cat" data-cat="${c[0]}"${q||U.openCat[c[0]]?' open':''}><summary><span class="cdot" style="background:${c[2]}"></span>${c[1]}<em>${items.length}</em></summary><div class="items">${items.map(i=>`<button type="button" class="item" data-item="${i.id}" title="${esc(i.name)}"><span class="g" style="${i.cat=='found'?'color:'+MATS[i.mat][3]:''}">${i.cat=='found'?'▦':i.glyph}</span>${esc(i.name)}</button>`).join('')}</div></details>`});
  if(!any)h+='<p class="hint">No buildables match.</p>';
- $('#palList').innerHTML=h;$('#palette').scrollTop=sc;markPalette()}
-function markPalette(){$$('#palList .item').forEach(x=>x.classList.toggle('on',x.dataset.item==U.armed));$$('#palList .chip').forEach(x=>x.classList.toggle('on',!U.armed&&U.tool=='room'&&x.dataset.space==U.newType))}
+ $('#palList').innerHTML=h;$('#palette').scrollTop=sc;$('#palList .splist').scrollTop=sl;markPalette()}
+function markPalette(){$$('#palList .item').forEach(x=>x.classList.toggle('on',x.dataset.item==U.armed));$$('#palList .sp').forEach(x=>{const on=!U.armed&&U.tool=='room'&&x.dataset.space==U.newType;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')})}
 $('#palList').addEventListener('click',e=>{const it=e.target.closest('[data-item]'),sp=e.target.closest('[data-space]');
  if(it){U.armed=U.armed==it.dataset.item?'':it.dataset.item;U.rot=0;U.tool='select';U.hover=null;renderPlanControls();renderPlan();markPalette()}
  else if(sp){U.newType=sp.dataset.space;setTool('room')}});
@@ -623,12 +656,12 @@ function renderPlanControls(){
  $('#floorSel').innerHTML=asc(b).reverse().map(x=>`<option value="${x.id}"${x.id==U.floor?' selected':''}>${esc(x.name)} (${lvl(x)})</option>`).join('');
  $('#flLbl').textContent=f?f.name+' · '+(f.level>0?'+':'')+f.level:'';
  const a=asc(b),i=a.findIndex(x=>x.id==U.floor);$('#flUp').disabled=i>=a.length-1;$('#flDown').disabled=i<=0;
- $('#gW').value=b.w;$('#gH').value=b.h;$('#zoom').value=U.zoom;$('#gridT').checked=U.grid;$('#ghostT').checked=U.ghost;
+ $('#gW').value=b.w;$('#gH').value=b.h;$('#zoom').value=U.zoom;$('#gridT').checked=U.grid;$('#ghostT').checked=U.ghost;$('#texT').checked=U.tex;
  $$('#tools [data-tool]').forEach(x=>x.setAttribute('aria-pressed',!U.armed&&x.dataset.tool==U.tool?'true':'false'));
  $('#pasteB').disabled=!U.clip;
  $('#toolHint').textContent=U.armed?`Placing ${DI[U.armed].name}. Click a tile on ${fname(b,U.floor)}. R rotates the ghost, Esc stops placing.`:U.tool=='room'?`Drag across the grid to build a ${TYPES[U.newType][0]} space on ${fname(b,U.floor)}.`:U.tool=='stair'?`Drag across the grid to draw a stairway on ${fname(b,U.floor)}. It connects to the next floor up by default.`:'Click to select. Drag to move. Drag empty grid to select a box. Shift+click adds to the selection. The square handle resizes.';
  const used=[...new Set(b.rooms.map(r=>matKey(b,r)))];
- $('#legend').innerHTML=Object.keys(TYPES).map(t=>`<span><i style="background:var(${TYPES[t][1]})"></i>${TYPES[t][0]}</span>`).join('')+'<span>Dashed outlines = floors above and below</span>'+(used.length?'<span>Inner outline = wall material:</span>'+used.map(k=>`<span><i style="background:${MATS[k][3]}"></i>${MATS[k][0]}</span>`).join(''):'');
+ $('#legend').innerHTML='<span class="lh">Space colours (click a swatch to change)</span>'+Object.keys(TYPES).map(t=>`<label><input type="color" data-lc="t:${t}" value="${typeHex(t)}" aria-label="Colour for ${TYPES[t][0]}">${TYPES[t][0]}</label>`).join('')+(used.length?'<span class="lh">Wall materials on this base (texture and outline colour)</span>'+used.map(k=>`<label><input type="color" data-lc="m:${k}" value="${MATS[k][3]}" aria-label="Colour for ${MATS[k][0]}">${matSwatch(k)}${MATS[k][0]}</label>`).join(''):'')+'<span class="lh">Dashed outlines = floors above and below</span><button class="b rs" type="button" id="colReset">Reset colours</button>';
  markPalette()}
 function setTool(t){U.tool=t;U.armed='';U.hover=null;renderPlanControls();renderPlan()}
 $$('#tools [data-tool]').forEach(x=>x.addEventListener('click',()=>setTool(x.dataset.tool)));
@@ -646,6 +679,10 @@ $('#zoom').addEventListener('input',e=>{U.zoom=clamp(num(e.target.value,24),4,40
 $('#fitB').addEventListener('click',()=>{U.fit=true;fit();renderPlanControls();renderPlan()});
 $('#gridT').addEventListener('change',e=>{U.grid=e.target.checked;renderPlan();renderSide()});
 $('#ghostT').addEventListener('change',e=>{U.ghost=e.target.checked;renderPlan()});
+$('#legend').addEventListener('input',e=>{const el=e.target.closest('[data-lc]');if(!el)return;const[k,id]=el.dataset.lc.split(':');if(k=='t'&&TYPES[id])COL.types[id]=el.value;else if(k=='m'&&MATS[id])COL.mats[id]=el.value;else return;applyColors();renderPlan();renderSide();renderIso()});
+$('#legend').addEventListener('change',e=>{if(!e.target.closest('[data-lc]'))return;saveColors();renderPalette();renderAll()});
+$('#legend').addEventListener('click',e=>{if(e.target.id!='colReset')return;COL={types:{},mats:{}};applyColors();saveColors();renderPalette();renderAll()});
+$('#texT').addEventListener('change',e=>{U.tex=e.target.checked;renderPlan()});
 
 /* ---------- side view ---------- */
 let SV=null;
@@ -1007,6 +1044,6 @@ $('#iso').addEventListener('click',e=>{const r=e.target.closest('[data-room]');i
 $('#isowrap').addEventListener('wheel',e=>{e.preventDefault();U.iso.z=clamp(U.iso.z*(e.deltaY<0?1.12:1/1.12),.4,6);renderIso()},{passive:false});
 
 function renderAll(){normSel();renderBar();renderPlanControls();renderPlan();renderProps();renderObjects();renderSummary();renderSide();renderIso();renderFloors();renderDims();renderOrder();renderPrompt();renderAlert()}
-load();fixFloor();fit();renderPalette();renderAll();
+loadColors();load();fixFloor();fit();renderPalette();renderAll();
 </script>
 </body></html>
