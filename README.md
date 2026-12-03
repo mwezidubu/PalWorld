@@ -69,3 +69,8 @@ README.md               this file
 - Palette with the in-game categories (Production, Pal, Storage, Food, Infrastructure, Lighting, Foundations, Defenses, Furniture, Other), search, and the seven structure sets.
 - Multi-select (drag a box, Shift+click, Ctrl+A), Rotate, Copy and Paste onto the active floor, floor stepper, build summary.
 - 3D isometric tab with rotation and floor spacing.
+
+### Custom Base: textures and colours
+- Each wall material has its own texture on the plan (wood planks, stone bricks, metal plate, glass shine, Japanese lattice, Futuristic circuit, Ancient chevrons). Toggle with "Material textures".
+- Legend swatches are colour pickers for space types and wall materials. Choices are saved in the browser, with a Reset colours button.
+- "Suggested spaces" is a four-line scrolling list.
