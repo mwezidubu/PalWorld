@@ -1,6 +1,6 @@
 # MegaBase Builder
 
-Browser tools for planning Palworld megabase layouts. Each design is a single web page: pick sizes, see the top-down plan and tower, place decor, and follow a build order. No install and no server needed.
+Free, unofficial browser tools for planning base layouts in games. Palworld is the first supported game. Each builder is a single web page: pick sizes, see the top-down plan, place buildables, and follow a build order. No install and no server needed.
 
 **Designs**
 
@@ -46,15 +46,21 @@ Browser tools for planning Palworld megabase layouts. Each design is a single we
    - the `<title>` and the `<h1>` near the top of the body
    - `DESIGN.id` and `DESIGN.name` at the start of the script. A unique `id` keeps each design's saved settings separate.
    - the layout code itself. The sizes, rooms and floors are defined in the script, and the diagrams are drawn from them.
-3. Add one entry for it in `designs.js` (copy the existing entry and change `id`, `name`, `path`, `summary`, `tags` and `added`).
-4. Commit and upload. The home page picks it up from `designs.js`.
+3. Add one entry for it in the game's `builders` list in `games.js` (copy an existing entry and change `id`, `name`, `path`, `summary`, `tags` and `added`).
+4. Commit and upload. The home page picks it up from `games.js`.
 
 ## Files
 
 ```
-index.html              home page that lists every design
-designs.js              the list of designs (edit this when you add one)
+index.html              home page: lists every game and its builders
+games.js                the list of games and builders (edit this when you add one)
+games/<game>/pack.js    everything specific to one game (items, materials, space types, words)
+games/_template/        a blank pack to copy when adding a game
 designs/<name>/index.html   one self-contained builder per design
+about.html terms.html privacy.html 404.html   information pages
+site.css site.js        shared styles and script for the information pages
+assets/                 icons and the social preview image
+LICENSE                 MIT licence for the code
 .nojekyll               tells GitHub Pages to serve the files as they are
 README.md               this file
 ```
@@ -74,3 +80,20 @@ README.md               this file
 - Each wall material has its own texture on the plan (wood planks, stone bricks, metal plate, glass shine, Japanese lattice, Futuristic circuit, Ancient chevrons). Toggle with "Material textures".
 - Legend swatches are colour pickers for space types and wall materials. Choices are saved in the browser, with a Reset colours button.
 - "Suggested spaces" is a four-line scrolling list.
+
+## Games and game packs
+
+The Custom Base builder has no game data of its own. It reads a **game pack** from `games/<game>/pack.js`, chosen by the link: `designs/custom-base/index.html?game=palworld`. Opening it with no `game` uses the first game in `games.js`.
+
+A pack holds the game's name and trademark notice, the words it uses for units, its anchor object (like the Palbox, or none), default sizes and requirements, space types and colours, wall and structure sets, palette categories and items, and a few messages. Everything in the interface follows from it: palette, materials, checks, build order, legend and footer notice.
+
+### Add a game
+1. Copy `games/_template/` to `games/<game-id>/` and rename the id inside `pack.js` to match the folder (lowercase letters, digits and hyphens).
+2. Fill in every section. The comments in the template explain each one.
+3. Add an entry to `games.js` with `id`, `name`, `owner`, `blurb`, `notice` and a `builders` list. Point the Custom Base builder's `path` at `designs/custom-base/index.html?game=<game-id>`.
+4. Commit and upload. The home page, footer notices and builder pick it up. Each game saves its bases separately in the browser, and an exported file from one game will not import into another.
+
+Palworld keeps its original saved-data keys, so bases saved before this change still open. The original 4-in-1 Clover design is a separate Palworld-only page and was not changed.
+
+## Legal pages
+`about.html`, `terms.html` and `privacy.html` are written to cover any game. Each game's trademark notice comes from its pack and is listed in every page footer. Contact and takedown requests go to the project's GitHub issue tracker; change the link in those pages if you add an email address. These pages are a starting point and not legal advice.
