@@ -2,15 +2,24 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MegaBase Builder: Custom Base</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Custom Base: a free, unofficial base planner for games. Draw spaces on a grid, stack floors, place buildables, view the side and 3D. Plans stay in your browser.">
+<meta name="theme-color" content="#0a1219">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MegaBase Builder"><meta property="og:title" content="MegaBase Builder: Custom Base">
+<meta property="og:description" content="Plan a game base tile by tile. Free, unofficial fan tool.">
+<meta property="og:url" content="https://mwezidubu.github.io/PalWorld/designs/custom-base/index.html"><meta property="og:image" content="https://mwezidubu.github.io/PalWorld/assets/social-preview.png">
+
 <style>
 :root{--bg:#0a1219;--bg2:#0e1822;--sf:#121f2b;--sf2:#182a39;--ink:#e8f1f5;--mu:#93aab6;--ln:#253b4b;--acc:#43d6c2;--onacc:#04202a;--gold:#ffcf4d;--mine:#ff9a4d;--breed:#ff6fa5;--cook:#4be38a;--stor:#6f9bff;--hub:#ffd23f;--rest:#c79bff;--walk:#4fe0d6;--earth:#b8924f;--other:#93aab6;--arch:#ffd23f;--bad:#ff7b80;box-sizing:border-box;color-scheme:dark}
 :root[data-theme="light"]{--bg:#eef4f2;--bg2:#e4edea;--sf:#ffffff;--sf2:#f3f8f6;--ink:#0b2630;--mu:#456068;--ln:#bcd0cc;--acc:#0b8a8f;--onacc:#ffffff;--gold:#a87000;--mine:#d9480f;--breed:#d1155f;--cook:#12922f;--stor:#2447d6;--hub:#d9a000;--rest:#7b3fb8;--walk:#0b8a8f;--earth:#8a6a3a;--other:#456068;--arch:#d9a000;--bad:#c0262d;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:radial-gradient(1100px 480px at 8% -8%,rgba(67,214,194,.10),transparent 60%),radial-gradient(900px 420px at 100% 0,rgba(111,155,255,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;line-height:1.15;font-weight:800;letter-spacing:-.01em}
 h1{font-size:clamp(1.3rem,3vw,1.8rem)}h1 span{color:var(--acc);font-weight:700}h2{font-size:1.1rem;margin-bottom:8px}h3{font-size:1rem;margin:14px 0 6px}
+.sitefoot{margin-top:22px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.82rem}.sitefoot p{margin:.25em 0}.sitefoot a{color:var(--mu)}
+.gamebadge{margin:4px 0 0;font-size:.82rem;color:var(--mu)}.gamebadge b{color:var(--ink)}.gamebadge a{color:var(--acc);margin-left:6px}
 .wrap{max-width:1640px;margin:auto;padding:12px 16px 48px}
 .back{margin:0 0 2px;font-weight:700;font-size:.82rem}.back a{color:var(--mu);text-decoration:none}.back a:hover{color:var(--acc)}
 .card{background:linear-gradient(180deg,var(--sf),var(--bg2));border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.18)}
@@ -83,7 +92,7 @@ table{border-collapse:collapse;width:100%;min-width:520px}
 th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--ln);vertical-align:top;font-size:.88rem}th{font-weight:800;color:var(--mu);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
 .tw{overflow-x:auto}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 4px}
-.stat{border:1px solid var(--ln);border-radius:12px;padding:9px 11px;background:var(--sf2)}.stat b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.4rem;line-height:1.1;color:var(--acc)}.stat span{font-size:.78rem;color:var(--mu);font-weight:600}
+.stat{border:1px solid var(--ln);border-radius:12px;padding:9px 11px;background:var(--sf2)}.stat b{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.4rem;line-height:1.1;color:var(--acc)}.stat span{font-size:.78rem;color:var(--mu);font-weight:600}
 .chk-list{list-style:none;margin:6px 0;padding:0}
 .chk-list li{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-weight:600;font-size:.9rem}
 .tag{flex:none;font-weight:800;font-size:.72rem;border-radius:6px;padding:1px 7px;height:fit-content;margin-top:2px;color:#fff}
@@ -121,7 +130,7 @@ header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bo
 </style></head>
 <body><div class="wrap">
 <header class="top">
-<div><p class="back"><a href="../../index.html">&larr; All MegaBase designs</a></p><h1>MegaBase Builder <span>Custom Base</span></h1></div>
+<div><p class="back"><a href="../../index.html">&larr; All games and builders</a></p><h1>MegaBase Builder <span>Custom Base</span></h1><p class="gamebadge">Game: <b id="gameName"></b> <a href="../../index.html">Change game</a></p></div>
 </header>
 
 <div class="card" id="basebar">
@@ -236,7 +245,7 @@ header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bo
 <label class="f" id="sliceWrap">Slice position<input type="range" id="sliceR" min="0" max="19" value="0"></label>
 <span class="hint" id="sliceTxt"></span>
 </div>
-<div class="hint" style="margin-bottom:8px">Columns are tiles and rows are panels. Panels are drawn taller than tiles so every floor stays readable. Zoom with the slider or Ctrl + mouse wheel (this zooms only the diagram, not the page) and scroll inside the frame. Click a room or floor to select it. Drag a room sideways to move it, or onto another floor to change its floor. Drag the square handles on a selected room to change its length or height. Drag the bar on a floor's edge to change that floor's panel height. Delete removes the selected room.</div>
+<div class="hint" style="margin-bottom:8px">Columns are tiles and rows are <span data-vocab="units"></span>. <span data-vocab="Units"></span> are drawn taller than tiles so every floor stays readable. Zoom with the slider or Ctrl + mouse wheel (this zooms only the diagram, not the page) and scroll inside the frame. Click a room or floor to select it. Drag a room sideways to move it, or onto another floor to change its floor. Drag the square handles on a selected room to change its length or height. Drag the bar on a floor's edge to change that floor's <span data-vocab="unit"></span> height. Delete removes the selected room.</div>
 <div id="svwrap"><svg id="sv" role="img" aria-label="Side view of all floors"></svg></div>
 </div>
 <div class="card" id="sprops" aria-live="polite"></div>
@@ -262,7 +271,7 @@ header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bo
 <div class="bar"><label class="f">Default wall material for this base<select id="baseMat"></select></label></div>
 <div class="bar"><button class="b" id="fAddUp" type="button">+ Floor above</button><button class="b" id="fAddDown" type="button">+ Basement below</button></div>
 <div id="floorList"></div>
-<div class="note">The ground floor can't be removed. A floor in the middle of the stack can't be removed on its own, because the floors above it would be left with no way up (you can remove it together with them). Floor height is in panels and sets the default height of every room on that floor. Floors and rooms can override the base material.</div>
+<div class="note">The ground floor can't be removed. A floor in the middle of the stack can't be removed on its own, because the floors above it would be left with no way up (you can remove it together with them). Floor height is in <span data-vocab="units"></span> and sets the default height of every room on that floor. Floors and rooms can override the base material.</div>
 </div>
 <div class="card">
 <h2>Stairways</h2>
@@ -295,13 +304,22 @@ header.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bo
 </div>
 </section>
 </main>
+<footer class="sitefoot"><p>MegaBase Builder is an unofficial, fan-made planning tool. <span id="gameNotice"></span> Your plans are saved only in this browser.</p><p><a href="../../index.html">All builders</a> · <a href="../../about.html">About</a> · <a href="../../terms.html">Terms</a> · <a href="../../privacy.html">Privacy</a> · <a href="https://github.com/mwezidubu/PalWorld/issues">Report a problem</a></p></footer>
 <div id="modal" hidden></div>
 </div>
+<script src="../../games.js"></script>
+<script>
+/* Pick the game from ?game=<id>. Only ids listed in games.js can load. Default is the first game. */
+(function(){var reg=window.MEGABASE_GAMES||[],q=new URLSearchParams(location.search).get('game')||'',g=reg.find(function(x){return x.id===q})||reg[0];window.MEGABASE_GAME_ID=g?g.id:'';if(g&&/^[a-z0-9-]+$/.test(g.id))document.write('<script src="../../games/'+g.id+'/pack.js"><\/script>')})();
+</script>
 <script>
 /* Per-design settings. When you copy this file for a new design, change id and name.
    The id keeps saved bases separate between designs. */
 const DESIGN={id:'custom-base',name:'MegaBase Builder: Custom Base'};
-const KEY='megabase:'+DESIGN.id+':data';
+const GAME=(window.MEGABASE_PACKS||{})[window.MEGABASE_GAME_ID];
+if(!GAME){document.body.innerHTML='<p style="padding:24px;font:16px system-ui,sans-serif">That game could not be loaded. <a href="../../index.html">Back to all builders</a></p>';throw new Error('game pack not found')}
+/* Palworld keeps its original storage keys so existing saved bases still open. Other games get their own. */
+const GID=GAME.id,KEY=GID=='palworld'?'megabase:'+DESIGN.id+':data':'megabase:'+DESIGN.id+':'+GID+':data';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -310,39 +328,28 @@ const num=(v,d)=>{v=Math.round(Number(v));return Number.isFinite(v)?v:d};
 const gid=x=>/^[\w-]{1,24}$/.test(String(x))?String(x):uid();
 const trunc=(s,n)=>s.length>n?s.slice(0,Math.max(3,Math.floor(n)-1))+'…':s;
 
-const TYPES={mine:['Mining & Crafting','--mine'],breed:['Breeding','--breed'],cook:['Cooking & Farming','--cook'],stor:['Misc & Storage','--stor'],hub:['Hub / Tower','--hub'],rest:['Rest / Living','--rest'],walk:['Walkway','--walk'],arch:['Archway / opening','--arch'],other:['Other','--other']};
-const MATS={wood:['Wooden','Lv 2','Wood','#8d5a2b'],stone:['Stone','Lv 19','Stone','#8a96a0'],metal:['Metal','Lv 30','Stone and Ingot','#5f86ad'],glass:['Glass','Lv 45','Stone and Paldium Fragment','#2fc4f2'],japanese:['Japanese-Style','Lv 49','Hardwood','#d0544a'],future:['Futuristic (Clean)','Lv 62','Polymer','#9a73e8'],ancient:['Ancient','Lv 67','Soralite Ingot','#d9a92f']};
-/* Palette categories follow the in-game build menu. Footprints default to 1 x 1 and can be edited per object. */
-const CATS=[['prod','Production','#ff9a4d','⚒️'],['pal','Pal','#ff6fa5','🐾'],['stor','Storage','#6f9bff','📦'],['food','Food','#4be38a','🍲'],['infra','Infrastructure','#c79bff','⚡'],['light','Lighting','#ffd23f','💡'],['found','Foundations','#4fe0d6','▦'],['def','Defenses','#ff7b80','🛡️'],['furn','Furniture','#d9a066','🪑'],['other','Other','#9fb3c8','✦'],['deco','Foliage and decor','#7bd88f','🌿']];
-const CAT={};CATS.forEach(c=>CAT[c[0]]=c);
-const RAW={
-prod:'Primitive Workbench|High-Quality Workbench|Advanced Workshop|Weapon Workbench|Pal Gear Workbench|Repair Bench|Drafting Table|Primitive Furnace|Improved Furnace|Electric Furnace|Gigantic Furnace|Medieval Medicine Workbench|Electric Medicine Workbench|Advanced Medicine Workbench|Sphere Workbench|Sphere Assembly Line|Sphere Assembly Line II|Advanced Sphere Assembly Line|Production Assembly Line|Production Assembly Line II|Weapon Assembly Line|Weapon Assembly Line II|Advanced Weapon Assembly Line|Gold Coin Assembly Line|Stone Pit|Logging Site|Logging Site II|Ore Mining Site|Ore Mining Site II|Coal Quarry|Sulfur Quarry|Pure Quartz Quarry|Hexolite Quartz Mine|Soralite Quarry|Crude Oil Extractor|High-Pressure Crude Oil Extractor|Crusher|Cryogenic Crusher|Mill|Fishing Pond|Large Fishing Pond|Ancient Workbench|Ancient Furnace|Ancient Material Synthesizer|Ancient Relic Recycler',
-pal:'Palbox|Global Palbox|Statue of Power|Viewing Cage|Pal Essence Condenser|Egg Incubator|Electric Egg Incubator|Large-Scale Electric Egg Incubator|Large Incubator|Breeding Farm|Monitoring Stand|High Quality Monitoring Stand|Ancient Monitoring Stand|Ranch|Summoning Altar|Pal Disassembly Conveyor|Pal Dressing Facility|Pal Expedition Station|Pal Labor Research Lab|Pal Surgery Table|Dimensional Pal Storage|Palbox Control Device|Ancient Hatchery',
-stor:'Wooden Chest|Metal Chest|Refined Metal Chest|Advanced Chest|Japanese-Style Chest|Guild Chest|Cooler Box|Refrigerator|Wooden Barrel|Wooden Box|Wooden Shelf|Wooden Barrel Shelf|Wooden Wall Shelf|Iron Shelf|Long Iron Shelf|Iron Wall Shelf|Antique Bookshelf|Antique Wardrobe|Antique Chest|Antique Side Chest|Antique Cabinet|Antique Long Cabinet|Large Antique Cabinet|Antique Wall Cabinet|Locker|Orange Locker|Small Container|Large Container|Cloth Covered Container|Item Retrieval Machine',
-food:'Campfire|Cooking Pot|Electric Kitchen|Large-Scale Stone Oven|Ancient Kitchen|Cold Food Box|Feed Box|Wheat Plantation|Tomato Plantation|Lettuce Plantation|Berry Plantation|Carrot Plantation|Onion Plantation|Potato Plantation|Skillfruit Orchard|Ancient Farm',
-infra:'Shoddy Bed|Fine Bed|Straw Pal Bed|Fluffy Pal Bed|Large Pal Bed|Ancient Pal Bed|Pal Pod|Hot Spring|High Quality Hot Spring|Japanese-Style Hot Spring|Ancient Hot Spring|Clinic|Ancient Clinic|Medicine Rack|Heater|Electric Heater|Cooler|Electric Cooler|Ancient Air Conditioner|Human-Powered Generator|Power Generator|Large Power Generator|Ancient Power Generator|Accumulator|Great Eagle Statue',
-light:'Mounted Torch|Wall Torch|Lamp|Ceiling Lamp|Large Mounted Lamp|Large Ceiling Lamp|Wall Lamp|Chandelier|Fireplace|Brick Fireplace|Simple Street Lamp|Double Street Lamp|Retro Street Lamp|Stylish Street Lamp|Antique Brown Floor Lamp|Antique Red Floor Lamp|Japanese Paper Lantern|Paper Lantern|Red Wooden Lantern|Majestic Wall Torch|Majestic Candlestick|Ceremonial Candlestick',
-def:'Wooden Defensive Wall|Wooden Gate|Stone Defensive Wall|Stone Gate|Metal Defensive Wall|Iron Gate|Mounted Crossbow|Mounted Machine Gun|Mounted Missile Launcher|Ancient Turret|Sandbag|Bear Trap (Small)|Bear Trap (Large)|Hanging Trap|Moving Panels|Electric Mine|Ice Mine|Mine|Alarm Bell',
-furn:'Square Table|Round Table|Tidy Square Table|Tidy Round Table|Wooden Bench|Wooden Stool|Wooden Bar Stool|Wooden Chair|Wooden Counter|Wooden Decorative Wall Shelf|Antique Desk|Antique Round Table|Antique Dresser|Antique Armchair|Antique Couch|Antique Ottoman|Antique Wooden Chair|Antique Stool|Antique Bathtub|Antique Washstand|Antique Toilet|Antique Stove|Antique Carpet|Antique Red Carpet|Antique Green Carpet|Antique Long Carpet|Antique Partition|Antique Curtain|Antique Mirror|Antique Wall Mirror|Antique Globe|Antique Grandfather Clock|Wall Clock|Grand Piano|Upright Piano|Leather Chair|Leather Armchair|Leather Couch|Iron Chair|Iron Stool|Iron Desk|Round Iron Table|Ironwood Table|Ironwood Side Table|Ironwood Low Table|Frog Chair|Fur rug|Laboratory Desk|Laboratory Chair|Old TV|Arcade Game Cabinet|Claw Machine|Cola Vending Machine|Soccer Goal|Folding Screen|Hanging Scroll|Japanese Floor Chair|Japanese Floor Cushion|Japanese Hearth|Japanese Writing Table|Stone Lantern|Bonsai|Incense Burner|Flower Arrangement|Houseplant|Houseplant and Chair|Tabletop Houseplant|Potted Houseplant|Big Wall Ivy|Small Wall Ivy|Horizontal Wall Ivy|Faux Greenery A|Faux Bush|Faux Flowering Bush A|Faux Bamboo A|Faux Rock|Barricade|Wooden Barricade|Iron Fence|Wire Fence|Traffic Cone|Traffic Light|Stop Sign|Free Pal Alliance Flag|Rayne Syndicate Flag|PIDF Standard|Moonflower Standard|Feybreak Flag|Azure Covenant Flag|Lyleen Statue|Yakumo Statue|Moon Lord Statue|Jetragon Statue|Frostallion Statue',
-other:'Ladder|Sign|Wall-Mounted Sign|Large Toolbox|Flame Cauldron|Witch Cauldron|Water Fountain|Flower Bed|Silo|Stump and Axe|Mining Cart|Snowman|Electric Pylon|Training Dummy|Alpha Wave Generator|Beta Wave Generator|Flea Market (Items)|Flea Market (Pals)|Tombstone'};
-const SETS=[['wood','Wooden'],['stone','Stone'],['metal','Metal'],['glass','Glass'],['japanese','Japanese-Style'],['future','Clean'],['ancient','Ancient']];
-const PIECES=[['Foundation','found'],['Wall','wall'],['Wall and Window','win'],['Wall and Door','door'],['Triangular Wall','tri'],['Roof','roof'],['Slanted Roof','roof'],['Stairs','stairs'],['Pillar','pillar'],['Fence','fence'],['Triangular Foundation','tfound'],['Diagonal Wall','diag'],['Pal Passage Entrance','door']];
-const LEGACY=[['tree','🌳','Tree'],['palm','🌴','Palm'],['fern','🌿','Fern'],['flowers','🌸','Flowers'],['tulip','🌷','Tulips'],['sunflower','🌻','Sunflower'],['pot','🪴','Potted plant'],['mush','🍄','Mushroom'],['cactus','🌵','Cactus'],['bamboo','🎋','Bamboo'],['clover','🍀','Clover'],['lantern','🏮','Lantern'],['lamp','💡','Lamp'],['candle','🕯️','Candle'],['seat','🪑','Seat'],['bed','🛏️','Bed'],['rock','🪨','Rock'],['statue','🗿','Statue'],['fountain','⛲','Fountain'],['banner','🚩','Banner']];
+/* ---------- game pack: everything below comes from games/<id>/pack.js ---------- */
+const V=Object.assign({},GAME.vocab);V.Units=V.units[0].toUpperCase()+V.units.slice(1);
+const TYPES={};GAME.types.forEach(t=>TYPES[t[0]]=[t[1],'--t-'+t[0]]);
+(function(){let d=':root{',l=':root[data-theme="light"]{';GAME.types.forEach(t=>{d+=`--t-${t[0]}:${t[2]};`;l+=`--t-${t[0]}:${t[3]};`});const st=document.createElement('style');st.textContent=d+'}'+l+'}';document.head.appendChild(st)})();
+const MATS=GAME.materials;
+const CATS=GAME.categories,CAT={};CATS.forEach(c=>CAT[c[0]]=c);
+const RAW=GAME.items,ANCHOR=GAME.anchor||null,AID=ANCHOR?ANCHOR.id:'\u0000none',DEFMAT=GAME.defaults.mat,DEFREQ=GAME.defaults.req;
 const CATALOG=[],DI={};
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function addItem(id,name,cat,glyph,shape,mat){const o={id,name,cat,glyph:glyph||CAT[cat][3],shape:shape||'',mat:mat||'',w:1,h:1};CATALOG.push(o);DI[id]=o}
-Object.keys(RAW).forEach(c=>RAW[c].split('|').forEach(n=>addItem(n=='Palbox'?'palbox':c+'-'+slug(n),n,c,n=='Palbox'?'📦':'','','')));
-SETS.forEach(([k,n])=>PIECES.forEach(([p,sh])=>{if(k=='ancient'&&(sh=='fence'))return;addItem('found-'+k+'-'+slug(p),n+' '+p,'found','',sh,k)}));
-LEGACY.forEach(([id,g,n])=>addItem(id,n,'deco',g,'',''));
+Object.keys(RAW).forEach(c=>{if(!CAT[c])return;RAW[c].split('|').forEach(n=>{const an=ANCHOR&&c==ANCHOR.cat&&n==ANCHOR.name;addItem(an?ANCHOR.id:c+'-'+slug(n),n,c,an?ANCHOR.glyph:'','','')})});
+GAME.structure.sets.forEach(([k,n])=>{if(!MATS[k])return;GAME.structure.pieces.forEach(([p,sh])=>{if(GAME.structure.skip.some(q=>q[0]==k&&q[1]==sh))return;addItem('found-'+k+'-'+slug(p),n+' '+p,'found','',sh,k)})});
+GAME.decor.forEach(([id,g,n])=>addItem(id,n,'deco',g,'',''));
 
 
 /* ---------- data ---------- */
-function mkBase(name,w,h,mat){return{id:uid(),name,w:clamp(w,5,100),h:clamp(h,5,100),mat:MATS[mat]?mat:'glass',floors:[{id:uid(),name:'Ground floor',level:0,height:6,roof:false,mat:''}],rooms:[],stairs:[],decor:[],req:{minH:5,minSide:4,minStairW:3,minVoid:3,radius:0,float:false},done:{}}}
+function mkBase(name,w,h,mat){return{id:uid(),name,w:clamp(w,5,100),h:clamp(h,5,100),mat:MATS[mat]?mat:DEFMAT,floors:[{id:uid(),name:'Ground floor',level:0,height:GAME.defaults.floorHeight,roof:false,mat:''}],rooms:[],stairs:[],decor:[],req:Object.assign({},DEFREQ,{float:false}),done:{}}}
 function sane(o){
  if(!o||typeof o!=='object')return null;
  const b=mkBase(String(o.name||'Imported base').slice(0,60),num(o.w,20),num(o.h,20),o.mat);
  if(typeof o.id==='string'&&/^[\w-]{1,24}$/.test(o.id))b.id=o.id;
- let fs=Array.isArray(o.floors)?o.floors.slice(0,40).filter(f=>f&&typeof f==='object').map(f=>({id:gid(f.id),name:String(f.name||'Floor').slice(0,40),level:num(f.level,0),height:clamp(num(f.height,6),2,100),roof:!!f.roof,mat:MATS[f.mat]?f.mat:''})):[];
+ let fs=Array.isArray(o.floors)?o.floors.slice(0,40).filter(f=>f&&typeof f==='object').map(f=>({id:gid(f.id),name:String(f.name||'Floor').slice(0,40),level:num(f.level,0),height:clamp(num(f.height,GAME.defaults.floorHeight),2,100),roof:!!f.roof,mat:MATS[f.mat]?f.mat:''})):[];
  const seen=new Set();fs=fs.filter(f=>!seen.has(f.id)&&seen.add(f.id));
  const neg=fs.filter(f=>f.level<0).sort((a,c)=>a.level-c.level),pos=fs.filter(f=>f.level>=0).sort((a,c)=>a.level-c.level);
  if(!pos.length)pos.push(b.floors[0]);
@@ -353,7 +360,7 @@ function sane(o){
  b.rooms=(Array.isArray(o.rooms)?o.rooms:[]).slice(0,3000).filter(r=>r&&ids.has(r.floor)).map(r=>({id:gid(r.id),name:String(r.name||'Room').slice(0,40),type:TYPES[r.type]?r.type:'other',floor:r.floor,x:P(r.x),y:P(r.y),w:S(r.w,1),h:S(r.h,1),round:!!r.round,open:!!r.open,hp:clamp(num(r.hp,0),0,100),mat:MATS[r.mat]?r.mat:''}));
  b.stairs=(Array.isArray(o.stairs)?o.stairs:[]).slice(0,500).filter(s=>s&&ids.has(s.from)).map(s=>({id:gid(s.id),name:String(s.name||'Stair').slice(0,40),from:s.from,to:ids.has(s.to)?s.to:null,x:P(s.x),y:P(s.y),w:S(s.w,3),h:S(s.h,5),dir:'NESW'.includes(s.dir)&&s.dir?s.dir:'N',void:clamp(num(s.void,0),0,12)}));
  b.decor=(Array.isArray(o.decor)?o.decor:[]).slice(0,20000).filter(d=>d&&DI[d.item]&&ids.has(d.floor)).map(d=>({id:gid(d.id),item:d.item,floor:d.floor,x:P(d.x),y:P(d.y),w:clamp(num(d.w,1),1,30),h:clamp(num(d.h,1),1,30),rot:((num(d.rot,0)%4)+4)%4}));
- const q=o.req||{};b.req={minH:clamp(num(q.minH,5),2,60),minSide:clamp(num(q.minSide,4),1,20),minStairW:clamp(num(q.minStairW,3),1,20),minVoid:clamp(num(q.minVoid,3),1,20),radius:clamp(num(q.radius,0),0,300),float:!!q.float};
+ const q=o.req||{};b.req={minH:clamp(num(q.minH,DEFREQ.minH),2,60),minSide:clamp(num(q.minSide,DEFREQ.minSide),1,20),minStairW:clamp(num(q.minStairW,DEFREQ.minStairW),1,20),minVoid:clamp(num(q.minVoid,DEFREQ.minVoid),1,20),radius:clamp(num(q.radius,DEFREQ.radius),0,300),float:!!q.float};
  b.done={};if(o.done&&typeof o.done==='object')for(const k in o.done)if(o.done[k]===true&&k.length<60)b.done[k]=true;
  return b}
 let S={bases:{},cur:null};
@@ -365,7 +372,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const B=()=>S.bases[S.cur];
 const U={ms:[],hover:null,box:null,rot:0,q:'',openCat:{found:true},clip:null,iso:{rot:0,gap:1,items:true,z:1},tab:'plan',tool:'select',floor:null,sel:null,armed:'',zoom:24,fit:true,grid:true,ghost:true,tex:true,newType:'other',view:{axis:'front',slice:false,pos:0,show:'all',eq:false,vz:0,z:0},drag:null,sd:null,prompt:null,draft:null,hist:{u:[],r:[]}};
 const fl=(b,id)=>b.floors.find(f=>f.id===id);
-const matKey=(b,r)=>r.mat||(fl(b,r.floor)||{}).mat||b.mat||'glass';
+const matKey=(b,r)=>r.mat||(fl(b,r.floor)||{}).mat||b.mat||DEFMAT;
 const asc=b=>b.floors.slice().sort((a,c)=>a.level-c.level);
 const fname=(b,id)=>{const f=fl(b,id);return f?f.name:'(none)'};
 const lvl=f=>f.level==0?'ground':f.level>0?f.level+' above':(-f.level)+' below';
@@ -403,27 +410,27 @@ const EMO="font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',s
 
 /* ---------- material textures and user colours ---------- */
 const MATD={};Object.keys(MATS).forEach(k=>MATD[k]=MATS[k][3]);
-const CKEY='megabase:colors';let COL={types:{},mats:{}};
+const CKEY=GID=='palworld'?'megabase:colors':'megabase:colors:'+GID;let COL={types:{},mats:{}};
 function applyColors(){const rs=document.documentElement.style;Object.keys(TYPES).forEach(t=>{const v=COL.types[t];if(v)rs.setProperty(TYPES[t][1],v);else rs.removeProperty(TYPES[t][1])});Object.keys(MATS).forEach(k=>{MATS[k][3]=COL.mats[k]||MATD[k]})}
 function loadColors(){try{const r=JSON.parse(localStorage.getItem(CKEY)||'null'),ok=v=>typeof v=='string'&&/^#[0-9a-f]{6}$/i.test(v);if(r){Object.keys(TYPES).forEach(t=>{if(ok(r.types&&r.types[t]))COL.types[t]=r.types[t]});Object.keys(MATS).forEach(k=>{if(ok(r.mats&&r.mats[k]))COL.mats[k]=r.mats[k]})}}catch(e){}applyColors()}
 function saveColors(){try{localStorage.setItem(CKEY,JSON.stringify(COL))}catch(e){}}
 function typeHex(t){return COL.types[t]||getComputedStyle(document.documentElement).getPropertyValue(TYPES[t][1]).trim()||'#888888'}
 /* tile-sized pattern for a material; t is the tile size in pixels */
-function matPat(id,k,t){const c=MATS[k][3],sw=Math.max(.8,t*.06),a=`stroke="${c}" stroke-width="${sw}" fill="none" stroke-linecap="round"`;let g='';
- if(k=='wood')g=`<path d="M0 ${t/3}H${t}M0 ${2*t/3}H${t}M${t*.55} 0V${t/3}M${t*.2} ${t/3}V${2*t/3}M${t*.75} ${2*t/3}V${t}" ${a} stroke-opacity=".7"/>`;
- else if(k=='stone')g=`<path d="M0 ${t/2}H${t}M${t/2} 0V${t/2}M0 ${t/2}V${t}M${t} ${t/2}V${t}" ${a} stroke-opacity=".75"/>`;
- else if(k=='metal')g=`<path d="M0 ${t}L${t} 0" ${a} stroke-opacity=".6"/><circle cx="${t*.2}" cy="${t*.2}" r="${Math.max(.9,t*.06)}" fill="${c}"/><circle cx="${t*.8}" cy="${t*.8}" r="${Math.max(.9,t*.06)}" fill="${c}"/>`;
- else if(k=='glass')g=`<rect width="${t}" height="${t}" fill="#fff" fill-opacity=".07"/><path d="M${t*.05} ${t*.75}L${t*.75} ${t*.05}M${t*.4} ${t*.95}L${t*.95} ${t*.4}" stroke="#fff" stroke-opacity=".7" stroke-width="${sw*1.2}" fill="none" stroke-linecap="round"/><path d="M${t*.15} ${t*.9}L${t*.9} ${t*.15}" ${a} stroke-opacity=".5"/>`;
- else if(k=='japanese')g=`<path d="M${t/2} 0V${t}M0 ${t/2}H${t}" ${a} stroke-opacity=".8"/><rect x="${sw/2}" y="${sw/2}" width="${t-sw}" height="${t-sw}" ${a} stroke-opacity=".45"/>`;
- else if(k=='future')g=`<circle cx="${t*.2}" cy="${t*.2}" r="${Math.max(.9,t*.06)}" fill="${c}"/><path d="M${t*.2} ${t*.2}H${t*.6}V${t*.8}H${t}" ${a} stroke-opacity=".7"/>`;
- else g=`<path d="M0 ${t*.75}L${t*.5} ${t*.3}L${t} ${t*.75}M0 ${t*.35}L${t*.5} ${t*.0}" ${a} stroke-opacity=".75"/>`;
+function matPat(id,k,t){const c=MATS[k][3],tx=MATS[k][4]||'plain',sw=Math.max(.8,t*.06),a=`stroke="${c}" stroke-width="${sw}" fill="none" stroke-linecap="round"`;let g='';
+ if(tx=='planks')g=`<path d="M0 ${t/3}H${t}M0 ${2*t/3}H${t}M${t*.55} 0V${t/3}M${t*.2} ${t/3}V${2*t/3}M${t*.75} ${2*t/3}V${t}" ${a} stroke-opacity=".7"/>`;
+ else if(tx=='brick')g=`<path d="M0 ${t/2}H${t}M${t/2} 0V${t/2}M0 ${t/2}V${t}M${t} ${t/2}V${t}" ${a} stroke-opacity=".75"/>`;
+ else if(tx=='plate')g=`<path d="M0 ${t}L${t} 0" ${a} stroke-opacity=".6"/><circle cx="${t*.2}" cy="${t*.2}" r="${Math.max(.9,t*.06)}" fill="${c}"/><circle cx="${t*.8}" cy="${t*.8}" r="${Math.max(.9,t*.06)}" fill="${c}"/>`;
+ else if(tx=='glass')g=`<rect width="${t}" height="${t}" fill="#fff" fill-opacity=".07"/><path d="M${t*.05} ${t*.75}L${t*.75} ${t*.05}M${t*.4} ${t*.95}L${t*.95} ${t*.4}" stroke="#fff" stroke-opacity=".7" stroke-width="${sw*1.2}" fill="none" stroke-linecap="round"/><path d="M${t*.15} ${t*.9}L${t*.9} ${t*.15}" ${a} stroke-opacity=".5"/>`;
+ else if(tx=='lattice')g=`<path d="M${t/2} 0V${t}M0 ${t/2}H${t}" ${a} stroke-opacity=".8"/><rect x="${sw/2}" y="${sw/2}" width="${t-sw}" height="${t-sw}" ${a} stroke-opacity=".45"/>`;
+ else if(tx=='circuit')g=`<circle cx="${t*.2}" cy="${t*.2}" r="${Math.max(.9,t*.06)}" fill="${c}"/><path d="M${t*.2} ${t*.2}H${t*.6}V${t*.8}H${t}" ${a} stroke-opacity=".7"/>`;
+ else if(tx=='chevron')g=`<path d="M0 ${t*.75}L${t*.5} ${t*.3}L${t} ${t*.75}M0 ${t*.35}L${t*.5} ${t*.0}" ${a} stroke-opacity=".75"/>`;
  return`<pattern id="${id}" width="${t}" height="${t}" patternUnits="userSpaceOnUse"><rect width="${t}" height="${t}" fill="${c}" fill-opacity=".16"/>${g}</pattern>`}
 const matDefs=t=>Object.keys(MATS).map(k=>matPat('pm-'+k,k,t)).join('');
 function matSwatch(k){return`<svg width="22" height="16" aria-hidden="true"><defs>${matPat('lg-'+k,k,8)}</defs><rect width="22" height="16" fill="var(--bg)"/><rect width="22" height="16" fill="url(#lg-${k})"/></svg>`}
 const texOn=it=>U.tex&&it&&it.cat=='found'&&MATS[it.mat];
 function objSVG(d,z,X,Y){
  const it=DI[d.item];if(!it)return'';const w=d.w||1,h=d.h||1,px=X(d.x),py=Y(d.y),pw=w*z,ph=h*z,r=((d.rot||0)%4+4)%4,col=it.cat=='found'?MATS[it.mat][3]:CAT[it.cat][2],th=Math.max(3,z*.2),E=edgeXY(px,py,pw,ph,r);
- const ln=(a,sw,ex)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${col}" stroke-width="${sw}" ${ex||''}/>`,core=(a,sw,it2)=>{if(!U.tex||!it2||!MATS[it2.mat])return'';const m=it2.mat,g=m=='glass',da={wood:'',stone:`${z*.3} ${z*.1}`,metal:`1.5 ${z*.12}`,glass:'',japanese:`${z*.5} ${z*.1}`,future:`${z*.1} ${z*.1}`,ancient:`${z*.12} ${z*.16}`}[m];return`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${g?'#fff':'var(--bg)'}" stroke-opacity="${g?.75:.6}" stroke-width="${Math.max(1,sw*.34)}" ${da?`stroke-dasharray="${da}"`:''}/>`},rc=(op)=>`<rect x="${px+1}" y="${py+1}" width="${pw-2}" height="${ph-2}" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="1.5"/>`;
+ const ln=(a,sw,ex)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${col}" stroke-width="${sw}" ${ex||''}/>`,core=(a,sw,it2)=>{if(!U.tex||!it2||!MATS[it2.mat])return'';const m=MATS[it2.mat][4]||'plain',g=m=='glass',da={planks:'',brick:`${z*.3} ${z*.1}`,plate:`1.5 ${z*.12}`,glass:'',lattice:`${z*.5} ${z*.1}`,circuit:`${z*.1} ${z*.1}`,chevron:`${z*.12} ${z*.16}`}[m]||'';return`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${g?'#fff':'var(--bg)'}" stroke-opacity="${g?.75:.6}" stroke-width="${Math.max(1,sw*.34)}" ${da?`stroke-dasharray="${da}"`:''}/>`},rc=(op)=>`<rect x="${px+1}" y="${py+1}" width="${pw-2}" height="${ph-2}" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="1.5"/>`;
  let s='';
  if(it.cat=='found'){const sh=it.shape;
   if(sh=='found')s=rc(.3)+(texOn(it)?`<rect x="${px+1}" y="${py+1}" width="${pw-2}" height="${ph-2}" fill="url(#pm-${it.mat})"/>`:'');
@@ -457,7 +464,7 @@ function renderPlan(){
  b.rooms.filter(r=>r.floor==U.floor).forEach(r=>{const c=`var(${TYPES[r.type][1]})`,sel=SK.has('room:'+r.id),arch=r.type=='arch';
   h+=`<rect x="${X(r.x)+1}" y="${Y(r.y)+1}" width="${r.w*z-2}" height="${r.h*z-2}" rx="${r.round?Math.min(r.w,r.h)*z*.28:3}" fill="${c}" fill-opacity="${arch?.14:.3}" stroke="${c}" stroke-width="${sel?4:2.2}"${arch?' stroke-dasharray="5 3"':''}/>`;
   if(!arch&&r.w*z>12&&r.h*z>12)h+=`<rect x="${X(r.x)+4}" y="${Y(r.y)+4}" width="${r.w*z-8}" height="${r.h*z-8}" rx="${r.round?Math.min(r.w,r.h)*z*.24:2}" fill="${U.tex?`url(#pm-${matKey(b,r)})`:'none'}" stroke="${MATS[matKey(b,r)][3]}" stroke-width="2" pointer-events="none"/>`;
-  if(r.w*z>=44&&r.h*z>=28){const cx=X(r.x+r.w/2),cy=Y(r.y+r.h/2),f=fl(b,r.floor);h+=`<text x="${cx}" y="${cy-2}">${esc(trunc(r.name,r.w*z/6.8))}</text>`;if(r.h*z>=44&&r.w*z>=60)h+=`<text x="${cx}" y="${cy+12}" class="sm">${r.w*z>=130?`${r.w} × ${r.h} · ${r.hp||f.height} panels${r.w*z>=190?' · '+MATS[matKey(b,r)][0]:''}`:`${r.w} × ${r.h}`}</text>`}});
+  if(r.w*z>=44&&r.h*z>=28){const cx=X(r.x+r.w/2),cy=Y(r.y+r.h/2),f=fl(b,r.floor);h+=`<text x="${cx}" y="${cy-2}">${esc(trunc(r.name,r.w*z/6.8))}</text>`;if(r.h*z>=44&&r.w*z>=60)h+=`<text x="${cx}" y="${cy+12}" class="sm">${r.w*z>=130?`${r.w} × ${r.h} · ${r.hp||f.height} ${V.units}${r.w*z>=190?' · '+MATS[matKey(b,r)][0]:''}`:`${r.w} × ${r.h}`}</text>`}});
  b.stairs.forEach(s=>{const sf=stairFloors(b,s);if(s.from!=U.floor&&s.to!=U.floor)return;const upperHere=sf&&sf.hi.id==U.floor,sel=SK.has('stair:'+s.id);
   h+=`<rect x="${X(s.x)+1}" y="${Y(s.y)+1}" width="${s.w*z-2}" height="${s.h*z-2}" fill="var(--ink)" fill-opacity="${upperHere?.07:.2}" stroke="var(--ink)" stroke-width="${sel?4:2}"${upperHere?' stroke-dasharray="4 3"':''}/>`;
   if(z>=8){const vert=s.dir=='N'||s.dir=='S',n=vert?s.h:s.w;for(let i=1;i<n;i++)h+=vert?`<line x1="${X(s.x)}" x2="${X(s.x+s.w)}" y1="${Y(s.y+i)}" y2="${Y(s.y+i)}" stroke="var(--ink)" stroke-opacity=".4" pointer-events="none"/>`:`<line y1="${Y(s.y)}" y2="${Y(s.y+s.h)}" x1="${X(s.x+i)}" x2="${X(s.x+i)}" stroke="var(--ink)" stroke-opacity=".4" pointer-events="none"/>`}
@@ -481,7 +488,7 @@ function setSel(list){U.ms=list.length>1?list:[];U.sel=list.length==1?list[0]:nu
 function normSel(){U.ms=U.ms.filter(q=>getObj(q));if(U.ms.length==1){U.sel=U.ms[0];U.ms=[]}else if(U.ms.length&&U.sel)U.sel=null;if(U.sel&&!getObj(U.sel))U.sel=null;if(U.sel&&U.ms.length)U.ms=[]}
 const selList=()=>(U.ms.length?U.ms:(U.sel?[U.sel]:[])).filter(q=>q.k!='floor').map(q=>({k:q.k,o:getObj(q)})).filter(x=>x.o);
 const inSel=h=>(U.ms.length?U.ms:(U.sel?[U.sel]:[])).some(q=>q.k==h.k&&q.id==h.id);
-function placeItem(t){const it=DI[U.armed];if(!it)return;const id=U.armed;edit(b=>{if(id=='palbox')b.decor=b.decor.filter(d=>d.item!='palbox');const w=Math.min(it.w,b.w),h=Math.min(it.h,b.h),o={id:uid(),item:id,floor:U.floor,x:clamp(t.x,0,b.w-w),y:clamp(t.y,0,b.h-h),w,h,rot:U.rot};b.decor.push(o)})}
+function placeItem(t){const it=DI[U.armed];if(!it)return;const id=U.armed;edit(b=>{if(id==AID)b.decor=b.decor.filter(d=>d.item!=AID);const w=Math.min(it.w,b.w),h=Math.min(it.h,b.h),o={id:uid(),item:id,floor:U.floor,x:clamp(t.x,0,b.w-w),y:clamp(t.y,0,b.h-h),w,h,rot:U.rot};b.decor.push(o)})}
 const cv=$('#cv');
 cv.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;const b=B(),t=tileAt(e);
@@ -536,7 +543,7 @@ function copySel(){const L=selList().filter(q=>q.k!='stair');if(!L.length){flash
  U.clip={floor:U.floor,items:L.map(q=>({k:q.k,o:JSON.parse(JSON.stringify(q.o)),dx:q.o.x-mx,dy:q.o.y-my})),ox:mx,oy:my};flash(`Copied ${L.length} item${L.length==1?'':'s'}. Paste puts them on the active floor.`);renderPlanControls()}
 function pasteSel(){const c=U.clip;if(!c)return;const off=c.floor==U.floor?1:0,out=[];
  edit(b=>{c.items.forEach(({k,o,dx,dy})=>{const n=JSON.parse(JSON.stringify(o));n.id=uid();n.floor=U.floor;n.x=clamp(c.ox+dx+off,0,Math.max(0,b.w-(n.w||1)));n.y=clamp(c.oy+dy+off,0,Math.max(0,b.h-(n.h||1)));
-   if(k=='decor'){if(n.item=='palbox')return;b.decor.push(n)}else{n.name=(n.name+' copy').slice(0,40);b.rooms.push(n)}out.push({k,id:n.id})});setSel(out)})}
+   if(k=='decor'){if(n.item==AID)return;b.decor.push(n)}else{n.name=(n.name+' copy').slice(0,40);b.rooms.push(n)}out.push({k,id:n.id})});setSel(out)})}
 let flashT=0;function flash(m){$('#toolHint').textContent=m;clearTimeout(flashT);flashT=setTimeout(renderPlanControls,2600)}
 
 /* ---------- selected-object panel ---------- */
@@ -557,11 +564,11 @@ function propsHTML(){
   <label class="f">Type<select data-f="type">${Object.keys(TYPES).map(t=>`<option value="${t}"${t==o.type?' selected':''}>${TYPES[t][0]}</option>`).join('')}</select></label>
   <label class="f">Floor<select data-f="floor">${fo(o.floor)}</select></label>
   ${nf('x','Left (x)',o.x,0,99)}${nf('y','Top (y)',o.y,0,99)}${nf('w','Width',o.w,1,100)}${nf('h','Depth',o.h,1,100)}
-  <label class="f">Height override (panels)<input type="number" data-f="hp" value="${o.hp||''}" min="${b.req.minH}" max="100" placeholder="Floor: ${f.height}"></label>
+  <label class="f">Height override (${V.units})<input type="number" data-f="hp" value="${o.hp||''}" min="${b.req.minH}" max="100" placeholder="Floor: ${f.height}"></label>
   <label class="f">Wall material<select data-f="mat">${matOpts(o.mat,'Floor default: '+MATS[matKey(b,{floor:o.floor})][0])}</select></label></div>
   <label class="chk"><input type="checkbox" data-f="round"${o.round?' checked':''}> Rounded corners</label>
   <label class="chk" style="margin-top:6px"><input type="checkbox" data-f="open"${o.open?' checked':''}> No ceiling (open to the sky)</label>
-  <p class="hint">${o.w} × ${o.h} tiles · ${o.w*o.h} tiles of floor · ${o.hp||f.height} panels tall · ${MATS[matKey(b,o)][0]}. Minimum height is ${b.req.minH} panels.</p>`}
+  <p class="hint">${o.w} × ${o.h} tiles · ${o.w*o.h} tiles of floor · ${o.hp||f.height} ${V.units} tall · ${MATS[matKey(b,o)][0]}. Minimum height is ${b.req.minH} ${V.units}.</p>`}
  else if(k=='stair'){
   h=`<h2>${esc(o.name)}</h2><div class="hint">Stairway</div><div class="grid2">
   <label class="f wide">Name<input data-f="name" value="${esc(o.name)}" maxlength="40"></label>
@@ -572,12 +579,12 @@ function propsHTML(){
   ${nf('void','Open ceiling (tiles, 0 = none)',o.void,0,12)}</div>
   <p class="hint">The stair is ${Math.min(o.w,o.h)} wide and ${Math.max(o.w,o.h)} long. The open ceiling sits beyond the top end of the stair so you can also jump up.</p>`}
  else if(k=='floor'){const L=layout(b),n=b.rooms.filter(r=>r.floor==o.id).length,a=asc(b),i=a.findIndex(f=>f.id==o.id),nb=neighborToward(b,o);
-  h=`<h2>${esc(o.name)}</h2><div class="hint">Floor · ${lvl(o)} · panels ${L.pos[o.id][0]} to ${L.pos[o.id][1]} · ${n} space${n==1?'':'s'}</div><div class="grid2">
+  h=`<h2>${esc(o.name)}</h2><div class="hint">Floor · ${lvl(o)} · ${V.units} ${L.pos[o.id][0]} to ${L.pos[o.id][1]} · ${n} space${n==1?'':'s'}</div><div class="grid2">
   <label class="f wide">Name<input data-f="name" value="${esc(o.name)}" maxlength="40"></label>
-  ${nf('height','Height (panels)',o.height,b.req.minH,100)}
-  <label class="f">Wall material<select data-f="mat">${matOpts(o.mat,'Base default: '+MATS[b.mat||'glass'][0])}</select></label></div>
+  ${nf('height',`Height (${V.units})`,o.height,b.req.minH,100)}
+  <label class="f">Wall material<select data-f="mat">${matOpts(o.mat,'Base default: '+MATS[b.mat||DEFMAT][0])}</select></label></div>
   <label class="chk"><input type="checkbox" data-f="roof"${o.roof?' checked':''}> Open roof (no ceiling)</label>
-  <p class="hint">Minimum height is ${b.req.minH} panels. You can change that under Requirements on the Dimensions tab. Spaces on this floor use this height unless they have their own override.</p>
+  <p class="hint">Minimum height is ${b.req.minH} ${V.units}. You can change that under Requirements on the Dimensions tab. Spaces on this floor use this height unless they have their own override.</p>
   <div class="bar"><button class="b" type="button" data-act="hplus">Taller (+1)</button><button class="b" type="button" data-act="hminus">Shorter (−1)</button><button class="b" type="button" data-act="fplan">Edit on plan</button></div>
   <div class="bar"><button class="b" type="button" data-act="fup"${i>=a.length-1?' disabled':''}>Move floor up</button><button class="b" type="button" data-act="fdown"${i<=0?' disabled':''}>Move floor down</button>${nb&&!hasStair(b,o,nb)?'<button class="b" type="button" data-act="fstairs">Add stairs</button>':''}${o.level!=0?'<button class="b danger" type="button" data-act="fdel">Remove floor</button>':''}</div>`}
  else{const it=DI[o.item];
@@ -635,17 +642,17 @@ $('#palQ').addEventListener('input',e=>{U.q=e.target.value;renderPalette()});
 function renderObjects(){
  const b=B(),cnt={};b.decor.forEach(d=>{const c=(DI[d.item]||{}).cat;cnt[c]=(cnt[c]||0)+1});
  $('#decorCount').textContent=b.decor.length?`${b.decor.length} placed`:'None placed';
- $('#decorClear').disabled=!b.decor.filter(d=>d.item!='palbox').length;
+ $('#decorClear').disabled=!b.decor.filter(d=>d.item!=AID).length;
  $('#decorSum').innerHTML=CATS.filter(c=>cnt[c[0]]).map(c=>`<span class="pill"><i style="background:${c[2]}"></i>${c[1]} ${cnt[c[0]]}</span>`).join('');
  const L=$('#decorList');L.hidden=!b.decor.length;
  L.innerHTML=b.decor.slice(0,300).map(d=>{const it=DI[d.item];return`<div><span>${it.cat=='found'?'▦':it.glyph}</span><span class="g">${esc(it.name)} · ${esc(fname(b,d.floor))} · (${d.x}, ${d.y})</span><button type="button" data-go="${d.id}">Show</button><button type="button" data-rm="${d.id}">Remove</button></div>`}).join('')+(b.decor.length>300?`<div>…and ${b.decor.length-300} more</div>`:'')}
 function renderSummary(){
- const b=B(),L=layout(b),mt=matTally(b),pb=b.decor.find(d=>d.item=='palbox'),orph=b.req.float?[]:orphanFloors(b);
- let h=`<div class="kv"><span class="pill ${pb?'good':'bad'}">${pb?'Palbox placed':'No Palbox placed'}</span><span class="pill">${b.floors.length} floor${b.floors.length==1?'':'s'}</span><span class="pill">${b.rooms.length} space${b.rooms.length==1?'':'s'}</span><span class="pill">${b.decor.length} object${b.decor.length==1?'':'s'}</span><span class="pill">${L.top} up · ${-L.bot} down</span>${orph.length?`<span class="pill bad">${orph.length} floor${orph.length==1?'':'s'} unreachable</span>`:''}</div>`;
+ const b=B(),L=layout(b),mt=matTally(b),pb=b.decor.find(d=>d.item==AID),orph=b.req.float?[]:orphanFloors(b);
+ let h=`<div class="kv">${ANCHOR?`<span class="pill ${pb?'good':'bad'}">${pb?ANCHOR.name+' placed':'No '+ANCHOR.name+' placed'}</span>`:''}<span class="pill">${b.floors.length} floor${b.floors.length==1?'':'s'}</span><span class="pill">${b.rooms.length} space${b.rooms.length==1?'':'s'}</span><span class="pill">${b.decor.length} object${b.decor.length==1?'':'s'}</span><span class="pill">${L.top} up · ${-L.bot} down</span>${orph.length?`<span class="pill bad">${orph.length} floor${orph.length==1?'':'s'} unreachable</span>`:''}</div>`;
  const ks=Object.keys(mt);
  h+=ks.length?`<div class="pal-h" style="margin-top:10px">Materials by set</div>`+ks.map(k=>`<div style="display:flex;justify-content:space-between;gap:8px;font-size:.84rem;font-weight:600;padding:3px 0"><span><span class="pill" style="padding:0 7px"><i style="background:${MATS[k][3]}"></i>${MATS[k][0]}</span> <span class="hint">${MATS[k][2]}</span></span><span>${mt[k].walls} walls · ${mt[k].found} found. · ${mt[k].ceil} ceil.</span></div>`).join('')+'<div class="hint" style="margin-top:6px">Counts only. Per-piece costs are not included yet.</div>':'<div class="hint" style="margin-top:8px">Draw a space or place a foundation to see materials here.</div>';
  $('#sumBody').innerHTML=h}
-$('#decorClear').addEventListener('click',()=>{const n=B().decor.filter(d=>d.item!='palbox').length;if(n&&confirm(`Remove all ${n} placed objects? The Palbox marker stays. You can undo this.`))edit(b=>{b.decor=b.decor.filter(d=>d.item=='palbox');setSel([])})});
+$('#decorClear').addEventListener('click',()=>{const n=B().decor.filter(d=>d.item!=AID).length;if(n&&confirm(`Remove all ${n} placed objects? ${ANCHOR?'The '+ANCHOR.name+' marker stays. ':''}You can undo this.`))edit(b=>{b.decor=b.decor.filter(d=>d.item==AID);setSel([])})});
 $('#decorList').addEventListener('click',e=>{const t=e.target;
  if(t.dataset.rm)edit(b=>{b.decor=b.decor.filter(d=>d.id!=t.dataset.rm)});
  if(t.dataset.go){const d=B().decor.find(q=>q.id==t.dataset.go);if(d){U.floor=d.floor;setSel([{k:'decor',id:d.id}]);renderAll()}}});
@@ -710,7 +717,7 @@ function renderSide(){
  if(pmin<0){const e0=Math.min(0,top);h+=`<rect x="${Gl}" y="${Yv(e0)}" width="${n*sx}" height="${(e0-pmin)*sy}" fill="var(--earth)" fill-opacity=".2"/>`}
  if(U.grid)h+=`<rect x="${Gl}" y="${Yv(top)}" width="${n*sx}" height="${hgt}" fill="url(#sg)"/>`;
  vf.slice().reverse().forEach((f,i)=>{const[,y1]=L.pos[f.id],act=f.id==U.floor,bh=f.height*sy,cy=Yv(y1)+bh/2;
-  h+=`<g class="band" data-fid="${f.id}" style="cursor:pointer"><rect x="1" y="${Yv(y1)}" width="${Gl+n*sx-1}" height="${bh}" fill="${f.level<0?'var(--earth)':'var(--ln)'}" fill-opacity="${i%2?.08:.2}" stroke="${act?'var(--gold)':'var(--mu)'}" stroke-width="${act?3:1}" stroke-opacity="${act?1:.5}"/>`+(bh>=34?`<text class="al" x="8" y="${cy-1}">${esc(trunc(f.name,17))}</text><text class="al sm" x="8" y="${cy+12}">${f.height} panels · ${lvl(f)}</text>`:`<text class="al sm" x="8" y="${cy+3}">${esc(trunc(f.name,11))} · ${f.height}</text>`)+'</g>'});
+  h+=`<g class="band" data-fid="${f.id}" style="cursor:pointer"><rect x="1" y="${Yv(y1)}" width="${Gl+n*sx-1}" height="${bh}" fill="${f.level<0?'var(--earth)':'var(--ln)'}" fill-opacity="${i%2?.08:.2}" stroke="${act?'var(--gold)':'var(--mu)'}" stroke-width="${act?3:1}" stroke-opacity="${act?1:.5}"/>`+(bh>=34?`<text class="al" x="8" y="${cy-1}">${esc(trunc(f.name,17))}</text><text class="al sm" x="8" y="${cy+12}">${f.height} ${V.units} · ${lvl(f)}</text>`:`<text class="al sm" x="8" y="${cy+3}">${esc(trunc(f.name,11))} · ${f.height}</text>`)+'</g>'});
  const geo={},labs=[],rl=[],slabs=[],boxes=[],coll=(x0,x1,y0,y1)=>boxes.some(q=>x0<q[1]&&q[0]<x1&&y0<q[3]&&q[2]<y1);
  b.rooms.forEach(o=>{const f=fl(b,o.floor);if(!f||!vf.includes(f)||!inS(o))return;const y0=L.pos[f.id][0],hp=o.hp||f.height,a0=ax=='front'?o.x:o.y,ln=ax=='front'?o.w:o.h,c=`var(${TYPES[o.type][1]})`,sel=U.sel&&U.sel.k=='room'&&U.sel.id==o.id;
   const rx=X(a0),rw=ln*sx,ry=Yv(y0+hp),rh=hp*sy;geo[o.id]={rx,rw,ry,rh};
@@ -871,8 +878,8 @@ function renderFloors(){
  $('#floorList').innerHTML=asc(b).reverse().map(f=>{const n=b.rooms.filter(r=>r.floor==f.id).length,nb=neighborToward(b,f);return`<div class="frow" data-id="${f.id}">
  <label class="f">Name<input data-ff="name" value="${esc(f.name)}" maxlength="40"></label>
  <span class="badge">${lvl(f)}</span>
- <label class="f">Height (panels)<input type="number" data-ff="height" value="${f.height}" min="${b.req.minH}" max="100"></label>
- <label class="f">Wall material<select data-ff="mat">${matOpts(f.mat,'Base default ('+MATS[b.mat||'glass'][0]+')')}</select></label>
+ <label class="f">Height (${V.units})<input type="number" data-ff="height" value="${f.height}" min="${b.req.minH}" max="100"></label>
+ <label class="f">Wall material<select data-ff="mat">${matOpts(f.mat,'Base default ('+MATS[b.mat||DEFMAT][0]+')')}</select></label>
  <label class="chk"><input type="checkbox" data-ff="roof"${f.roof?' checked':''}> Open roof</label>
  <span class="hint">${n} room${n==1?'':'s'}</span><span class="sp"></span>
  <button class="b" type="button" data-act="fplan">Edit on plan</button>
@@ -880,7 +887,7 @@ function renderFloors(){
  <button class="b" type="button" data-act="fup">Move up</button><button class="b" type="button" data-act="fdown">Move down</button>
  ${f.level!=0?'<button class="b danger" type="button" data-act="fdel">Remove</button>':''}</div>`}).join('');
  $('#stairList').innerHTML=b.stairs.length?`<table><thead><tr><th>Stairway</th><th>Connects</th><th>Size</th><th>Faces</th><th>Open ceiling</th><th></th></tr></thead><tbody>${b.stairs.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(fname(b,s.from))} → ${s.to?esc(fname(b,s.to)):'<i>not connected</i>'}</td><td>${s.w} × ${s.h}</td><td>${{N:'North',E:'East',S:'South',W:'West'}[s.dir]}</td><td>${s.void?s.void+' × '+s.void:'none'}</td><td><button class="b" data-sa="go" data-id="${s.id}" type="button">Edit on plan</button> <button class="b danger" data-sa="del" data-id="${s.id}" type="button">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="hint">No stairways yet.</p>'}
-$('#baseMat').addEventListener('change',e=>{const v=e.target.value;edit(b=>{b.mat=MATS[v]?v:'glass'})});
+$('#baseMat').addEventListener('change',e=>{const v=e.target.value;edit(b=>{b.mat=MATS[v]?v:DEFMAT})});
 $('#floorList').addEventListener('change',e=>{
  const f=e.target.dataset.ff,id=e.target.closest('.frow').dataset.id;if(!f)return;
  edit(b=>{const o=fl(b,id);if(f=='name')o.name=(e.target.value.trim()||o.name).slice(0,40);else if(f=='height')o.height=clamp(num(e.target.value,o.height),b.req.minH,100);else if(f=='mat')o.mat=MATS[e.target.value]?e.target.value:'';else if(f=='roof')o.roof=e.target.checked})});
@@ -895,15 +902,15 @@ function runChecks(b){
  const out=[],r=b.req;
  b.rooms.forEach(o=>{const f=fl(b,o.floor),nm=`${o.name} (${f.name})`;
   if(o.x<0||o.y<0||o.x+o.w>b.w||o.y+o.h>b.h)out.push(['error',`${nm} reaches outside the ${b.w} × ${b.h} grid. Make the grid larger, or use Edit on plan in the Rooms table to move it.`]);
-  if(o.type!='arch'&&Math.min(o.w,o.h)<r.minSide)out.push(['warn',`${nm} is only ${Math.min(o.w,o.h)} tiles across. The minimum is ${r.minSide} so working Pals can pass each other.`]);
-  const hp=o.hp||f.height;if(hp<r.minH)out.push(['warn',`${nm} is ${hp} panels tall. The minimum is ${r.minH}.`]);
-  if(o.hp&&o.hp>f.height)out.push(['warn',`${nm} is taller (${o.hp} panels) than its floor (${f.height}).`])});
+  if(o.type!='arch'&&Math.min(o.w,o.h)<r.minSide)out.push(['warn',`${nm} is only ${Math.min(o.w,o.h)} tiles across. The minimum is ${r.minSide} ${GAME.texts.minSide}`]);
+  const hp=o.hp||f.height;if(hp<r.minH)out.push(['warn',`${nm} is ${hp} ${V.units} tall. The minimum is ${r.minH}.`]);
+  if(o.hp&&o.hp>f.height)out.push(['warn',`${nm} is taller (${o.hp} ${V.units}) than its floor (${f.height}).`])});
  let ov=0;for(let i=0;i<b.rooms.length&&ov<15;i++)for(let j=i+1;j<b.rooms.length&&ov<15;j++){const p=b.rooms[i],q=b.rooms[j];if(p.floor!=q.floor||p.type=='arch'||q.type=='arch')continue;
   if(p.x<q.x+q.w&&q.x<p.x+p.w&&p.y<q.y+q.h&&q.y<p.y+p.h){out.push(['warn',`${p.name} and ${q.name} overlap on ${fname(b,p.floor)}. Use an Archway / opening room if the overlap is a doorway.`]);ov++}}
- b.floors.forEach(f=>{if(f.height<r.minH)out.push(['warn',`${f.name} is ${f.height} panels tall. The minimum is ${r.minH}.`])});
+ b.floors.forEach(f=>{if(f.height<r.minH)out.push(['warn',`${f.name} is ${f.height} ${V.units} tall. The minimum is ${r.minH}.`])});
  const reach=new Set([b.floors.find(f=>f.level==0).id]);for(let ch=true;ch;){ch=false;b.stairs.forEach(s=>{if(s.to&&s.from!=s.to){if(reach.has(s.from)&&!reach.has(s.to)){reach.add(s.to);ch=true}else if(reach.has(s.to)&&!reach.has(s.from)){reach.add(s.from);ch=true}}})}
  asc(b).forEach(f=>{if(!reach.has(f.id))out.push([r.float?'info':'error',r.float?`${f.name} has no stairway linking it to the ground floor. Floating floors are allowed in your requirements, but whether the game accepts them is unverified.`:`${f.name} has no stairway linking it to the ground floor, so it would float with nothing connecting it. Add stairs, or allow floating floors under Requirements.`])});
- asc(b).filter(f=>f.level>=1).forEach(f=>{const below=b.floors.find(q=>q.level==f.level-1);if(!below)return;const bad=b.rooms.filter(o=>o.floor==f.id&&o.type!='arch'&&!b.rooms.some(q=>q.floor==below.id&&q.type!='arch'&&ovl(q,o)));if(bad.length)out.push(['info',`${bad.slice(0,3).map(x=>x.name).join(', ')}${bad.length>3?' and more':''} on ${f.name} ha${bad.length==1?'s':'ve'} no room underneath on ${below.name}. Players report that unsupported Palworld structures can break down, so plan a wall or pillar beneath.`])});
+ asc(b).filter(f=>f.level>=1).forEach(f=>{const below=b.floors.find(q=>q.level==f.level-1);if(!below)return;const bad=b.rooms.filter(o=>o.floor==f.id&&o.type!='arch'&&!b.rooms.some(q=>q.floor==below.id&&q.type!='arch'&&ovl(q,o)));if(bad.length)out.push(['info',`${bad.slice(0,3).map(x=>x.name).join(', ')}${bad.length>3?' and more':''} on ${f.name} ha${bad.length==1?'s':'ve'} no room underneath on ${below.name}. ${GAME.texts.support}`])});
  b.stairs.forEach(s=>{const sf=stairFloors(b,s);
   if(!s.to)out.push(['warn',`${s.name} connects only one floor. Pick the floor it leads to.`]);
   else if(!sf)out.push(['warn',`${s.name} starts and ends on the same floor.`]);
@@ -912,10 +919,10 @@ function runChecks(b){
   if(s.x<0||s.y<0||s.x+s.w>b.w||s.y+s.h>b.h)out.push(['error',`${s.name} reaches outside the grid.`]);
   if(sf)[sf.lo,sf.hi].forEach(f=>{const c={x:s.x+Math.floor(s.w/2),y:s.y+Math.floor(s.h/2)};if(!b.rooms.some(q=>q.floor==f.id&&q.type!='arch'&&inRect(q,c)))out.push(['warn',`${s.name} is not inside a room on ${f.name}.`])})});
  const oob=b.decor.filter(d=>d.x<0||d.y<0||d.x>=b.w||d.y>=b.h).length;if(oob)out.push(['error',`${oob} decor item${oob==1?' is':'s are'} outside the grid.`]);
- const pb=b.decor.find(d=>d.item=='palbox');
- if(!pb)out.push(['info','No Palbox placed. Choose Palbox in the decor list to mark it and check your build radius.']);
- else if(r.radius>0){let far=0;b.rooms.forEach(o=>[[o.x,o.y],[o.x+o.w,o.y],[o.x,o.y+o.h],[o.x+o.w,o.y+o.h]].forEach(([x,y])=>far=Math.max(far,Math.hypot(x-(pb.x+.5),y-(pb.y+.5)))));
-  if(far>r.radius)out.push(['warn',`The farthest room corner is ${far.toFixed(1)} tiles from the Palbox. Your build radius is ${r.radius}.`])}
+ const pb=b.decor.find(d=>d.item==AID);
+ if(ANCHOR&&!pb)out.push(['info',`No ${ANCHOR.name} placed. Choose ${ANCHOR.name} in the palette to mark it and check your build radius.`]);
+ else if(ANCHOR&&r.radius>0){let far=0;b.rooms.forEach(o=>[[o.x,o.y],[o.x+o.w,o.y],[o.x,o.y+o.h],[o.x+o.w,o.y+o.h]].forEach(([x,y])=>far=Math.max(far,Math.hypot(x-(pb.x+.5),y-(pb.y+.5)))));
+  if(far>r.radius)out.push(['warn',`The farthest room corner is ${far.toFixed(1)} tiles from the ${ANCHOR.name}. Your build radius is ${r.radius}.`])}
  if(!b.rooms.length)out.push(['info','No rooms yet. Use Draw room on the plan to add one.']);
  if(!out.some(x=>x[0]=='error'||x[0]=='warn'))out.unshift(['ok','Every requirement is met.']);
  return out}
@@ -926,16 +933,16 @@ function renderDims(){
  const b=B(),L=layout(b),area=b.rooms.reduce((a,r)=>a+r.w*r.h,0);
  let bb='none';if(b.rooms.length){const x0=Math.min(...b.rooms.map(r=>r.x)),x1=Math.max(...b.rooms.map(r=>r.x+r.w)),y0=Math.min(...b.rooms.map(r=>r.y)),y1=Math.max(...b.rooms.map(r=>r.y+r.h));bb=`${x1-x0} × ${y1-y0}`}
  const above=b.floors.filter(f=>f.level>0).length,below=b.floors.filter(f=>f.level<0).length;
- $('#stats').innerHTML=[[`${b.w} × ${b.h}`,'grid (tiles)'],[b.floors.length,`floors (${above} above, ${below} below ground)`],[b.rooms.length,'rooms'],[area,'tiles of floor in rooms'],[bb,'footprint of all rooms'],[L.top,'panels above ground'],[-L.bot,'panels below ground'],[b.stairs.length,'stairways'],[b.decor.length,'decor items']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('#stats').innerHTML=[[`${b.w} × ${b.h}`,'grid (tiles)'],[b.floors.length,`floors (${above} above, ${below} below ground)`],[b.rooms.length,'rooms'],[area,'tiles of floor in rooms'],[bb,'footprint of all rooms'],[L.top,`${V.units} above ground`],[-L.bot,`${V.units} below ground`],[b.stairs.length,'stairways'],[b.decor.length,'decor items']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  const R=b.req,rf=(k,l,mx)=>`<label class="f">${l}<input type="number" data-req="${k}" value="${R[k]}" min="${k=='radius'?0:k=='minH'?2:1}" max="${mx}"></label>`;
- if(!$('#reqBar').dataset.built||$('#reqBar').dataset.base!=b.id||document.activeElement.closest&&!document.activeElement.closest('#reqBar')){$('#reqBar').innerHTML=rf('minH','Minimum room height (panels)',60)+rf('minSide','Minimum room width (tiles)',20)+rf('minStairW','Minimum stair width (tiles)',20)+rf('minVoid','Minimum open ceiling (tiles)',20)+rf('radius','Palbox build radius (tiles, 0 = off)',300)+`<label class="chk" style="align-self:center"><input type="checkbox" data-req="float"${R.float?' checked':''}> Allow floating floors (unverified in game)</label>`;$('#reqBar').dataset.built=1;$('#reqBar').dataset.base=b.id}
+ if(!$('#reqBar').dataset.built||$('#reqBar').dataset.base!=b.id||document.activeElement.closest&&!document.activeElement.closest('#reqBar')){$('#reqBar').innerHTML=rf('minH',`Minimum room height (${V.units})`,60)+rf('minSide','Minimum room width (tiles)',20)+rf('minStairW','Minimum stair width (tiles)',20)+rf('minVoid','Minimum open ceiling (tiles)',20)+(ANCHOR?rf('radius',ANCHOR.radiusLabel,300):'')+`<label class="chk" style="align-self:center"><input type="checkbox" data-req="float"${R.float?' checked':''}> Allow floating floors (unverified in game)</label>`;$('#reqBar').dataset.built=1;$('#reqBar').dataset.base=b.id}
  $('#checks').innerHTML=runChecks(b).map(c=>`<li><span class="tag ${c[0]}">${{error:'Fix',warn:'Check',info:'Note',ok:'OK'}[c[0]]}</span><span>${esc(c[1])}</span></li>`).join('');
  const cnt={};b.rooms.forEach(r=>cnt[r.floor]=(cnt[r.floor]||0)+1);
- $('#tFloors').innerHTML=tbl(['Floor','Level','Height (panels)','Wall material','Rises from → to (panel)','Rooms','Floor area (tiles)'],asc(b).reverse().map(f=>[esc(f.name),lvl(f),f.height+(f.roof?' (open roof)':''),MATS[f.mat||b.mat||'glass'][0],`${L.pos[f.id][0]} → ${L.pos[f.id][1]}`,cnt[f.id]||0,b.rooms.filter(r=>r.floor==f.id).reduce((a,r)=>a+r.w*r.h,0)]));
- $('#tRooms').innerHTML=tbl(['Room','Type','Floor','Position (x, y)','Size (tiles)','Height (panels)','Material','Ceiling',''],b.rooms.map(r=>{const f=fl(b,r.floor);return[esc(r.name),TYPES[r.type][0],esc(f.name),`${r.x}, ${r.y}`,`${r.w} × ${r.h}`,r.hp||f.height,MATS[matKey(b,r)][0],(r.open||f.roof)?'Open':'Closed',`<button class="b" type="button" data-roomgo="${r.id}">Edit on plan</button>`]}));
+ $('#tFloors').innerHTML=tbl(['Floor','Level',`Height (${V.units})`,'Wall material','Rises from → to (panel)','Rooms','Floor area (tiles)'],asc(b).reverse().map(f=>[esc(f.name),lvl(f),f.height+(f.roof?' (open roof)':''),MATS[f.mat||b.mat||'glass'][0],`${L.pos[f.id][0]} → ${L.pos[f.id][1]}`,cnt[f.id]||0,b.rooms.filter(r=>r.floor==f.id).reduce((a,r)=>a+r.w*r.h,0)]));
+ $('#tRooms').innerHTML=tbl(['Room','Type','Floor','Position (x, y)','Size (tiles)',`Height (${V.units})`,'Material','Ceiling',''],b.rooms.map(r=>{const f=fl(b,r.floor);return[esc(r.name),TYPES[r.type][0],esc(f.name),`${r.x}, ${r.y}`,`${r.w} × ${r.h}`,r.hp||f.height,MATS[matKey(b,r)][0],(r.open||f.roof)?'Open':'Closed',`<button class="b" type="button" data-roomgo="${r.id}">Edit on plan</button>`]}));
  $('#tStairs').innerHTML=tbl(['Stairway','Connects','Position (x, y)','Width × length','Faces','Open ceiling'],b.stairs.map(s=>[esc(s.name),`${esc(fname(b,s.from))} → ${s.to?esc(fname(b,s.to)):'not connected'}`,`${s.x}, ${s.y}`,`${Math.min(s.w,s.h)} × ${Math.max(s.w,s.h)}`,{N:'North',E:'East',S:'South',W:'West'}[s.dir],s.void?`${s.void} × ${s.void}`:'none']));
  const mt=matTally(b);
- $('#tMats').innerHTML=tbl(['Set','Unlock','Main resource','Wall panels','Foundations','Ceilings'],Object.keys(mt).map(k=>[`<span class="sw" style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${MATS[k][3]};margin-right:6px"></span>${MATS[k][0]}`,MATS[k][1],MATS[k][2],mt[k].walls,mt[k].found,mt[k].ceil]));
+ $('#tMats').innerHTML=tbl(['Set','Unlock','Main resource',`Wall ${V.units}`,'Foundations','Ceilings'],Object.keys(mt).map(k=>[`<span class="sw" style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${MATS[k][3]};margin-right:6px"></span>${MATS[k][0]}`,MATS[k][1],MATS[k][2],mt[k].walls,mt[k].found,mt[k].ceil]));
  const dc={};b.decor.forEach(d=>dc[d.item]=(dc[d.item]||0)+1);
  $('#tDecor').innerHTML=tbl(['Item','Category','Count'],Object.keys(dc).sort().map(k=>[esc(DI[k].name),CAT[DI[k].cat][1],dc[k]]))}
 $('#tRooms').addEventListener('click',e=>{const id=e.target.dataset.roomgo;if(!id)return;const r=B().rooms.find(q=>q.id==id);if(r){U.floor=r.floor;U.sel={k:'room',id};showTab('plan');renderAll()}});
@@ -943,15 +950,15 @@ $('#reqBar').addEventListener('change',e=>{const k=e.target.dataset.req;if(!k)re
 
 /* ---------- build order ---------- */
 function steps(b){
- const out=[],L=layout(b),pb=b.decor.find(d=>d.item=='palbox');
- out.push(['site','Pick the site and place the Palbox',pb?`Palbox is marked on ${fname(b,pb.floor)} at (${pb.x}, ${pb.y}). Place the real one there.`:'Place the Palbox first so the build radius is centred where you want it.']);
+ const out=[],L=layout(b),pb=b.decor.find(d=>d.item==AID);
+ if(ANCHOR)out.push(['site',`Pick the site and place the ${ANCHOR.name}`,pb?`${ANCHOR.name} is marked on ${fname(b,pb.floor)} at (${pb.x}, ${pb.y}). Place the real one there.`:`Place the ${ANCHOR.name} first so the build radius is centred where you want it.`]);
  const ordered=[...asc(b).filter(f=>f.level>=0),...asc(b).filter(f=>f.level<0).reverse()];
- const mt0=matTally(b);if(Object.keys(mt0).length)out.push(['mats','Gather materials',Object.keys(mt0).map(k=>`${MATS[k][0]} set (${MATS[k][1]}, ${MATS[k][2]}): about ${mt0[k].walls} wall panels, ${mt0[k].found} foundations, ${mt0[k].ceil} ceilings`).join('. ')+'. Wall counts are generous because shared walls are counted twice.']);
+ const mt0=matTally(b);if(Object.keys(mt0).length)out.push(['mats','Gather materials',Object.keys(mt0).map(k=>`${MATS[k][0]} set (${MATS[k][1]}, ${MATS[k][2]}): about ${mt0[k].walls} wall ${V.units}, ${mt0[k].found} foundations, ${mt0[k].ceil} ceilings`).join('. ')+'. Wall counts are generous because shared walls are counted twice.']);
  ordered.forEach(f=>{const rs=b.rooms.filter(r=>r.floor==f.id);if(!rs.length)return;const area=rs.reduce((a,r)=>a+r.w*r.h,0),mn=[...new Set(rs.map(r=>MATS[matKey(b,r)][0]))].join(' and ');
-  out.push(['floor:'+f.id,`Build ${f.name}`,`${rs.length} room${rs.length==1?'':'s'}: ${rs.map(r=>`${r.name} (${r.w} × ${r.h}${r.hp?', '+r.hp+' panels':''})`).join('; ')}. About ${area} tiles of ${mn} foundation, walls ${f.height} panels tall${f.roof?', open roof':', '+mn+' ceilings'}${f.level<0?'. This floor is below ground.':'.'}`])});
+  out.push(['floor:'+f.id,`Build ${f.name}`,`${rs.length} room${rs.length==1?'':'s'}: ${rs.map(r=>`${r.name} (${r.w} × ${r.h}${r.hp?', '+r.hp+' '+V.units:''})`).join('; ')}. About ${area} tiles of ${mn} foundation, walls ${f.height} ${V.units} tall${f.roof?', open roof':', '+mn+' ceilings'}${f.level<0?'. This floor is below ground.':'.'}`])});
  b.stairs.forEach(s=>{const sf=stairFloors(b,s);out.push(['stair:'+s.id,`Add ${s.name}`,sf?`From ${sf.lo.name} up to ${sf.hi.name}, ${Math.min(s.w,s.h)} wide and ${Math.max(s.w,s.h)} long at (${s.x}, ${s.y}), facing ${{N:'north',E:'east',S:'south',W:'west'}[s.dir]}${s.void?`, with a ${s.void} × ${s.void} open ceiling`:''}.`:`At (${s.x}, ${s.y}). Pick the floors it connects.`])});
- if(b.decor.filter(d=>d.item!='palbox').length){const c=b.decor.filter(d=>d.item!='palbox').length;out.push(['decor','Place decor and foliage',`${c} item${c==1?'':'s'} planned. See the Decor table on the Dimensions tab for the list.`])}
- out.push(['final','Test and assign Pals','Walk your largest Pal through every room and door, then assign Pals to each room.']);
+ if(b.decor.filter(d=>d.item!=AID).length){const c=b.decor.filter(d=>d.item!=AID).length;out.push(['decor','Place decor and foliage',`${c} item${c==1?'':'s'} planned. See the Decor table on the Dimensions tab for the list.`])}
+ out.push(['final',GAME.texts.finalStep[0],GAME.texts.finalStep[1]]);
  return out}
 function renderOrder(){
  const b=B(),S2=steps(b),ol=$('#steps');ol.innerHTML='';let n=0;
@@ -965,7 +972,7 @@ function renderOrder(){
 function renderBar(){
  $('#baseSel').innerHTML=Object.values(S.bases).map(b=>`<option value="${esc(b.id)}"${b.id==S.cur?' selected':''}>${esc(b.name)}</option>`).join('');
  $('#baseName').value=B().name;$('#bUndo').disabled=!U.hist.u.length;$('#bRedo').disabled=!U.hist.r.length}
-$('#nMat').innerHTML=matOpts('glass');
+$('#nMat').innerHTML=matOpts(DEFMAT);
 function switchBase(id){S.cur=id;U.hist={u:[],r:[]};U.prompt=null;U.sd=null;U.sel=null;U.ms=[];U.armed='';U.draft=null;U.drag=null;U.view.pos=0;fixFloor();if(U.fit)fit();save();renderAll()}
 $('#baseSel').addEventListener('change',e=>switchBase(e.target.value));
 $('#baseName').addEventListener('change',e=>{const v=e.target.value.trim();if(!v){e.target.value=B().name;return}edit(b=>{b.name=v.slice(0,60)})});
@@ -975,9 +982,9 @@ $('#nGo').addEventListener('click',()=>{const b=mkBase(($('#nName').value.trim()
 $('#bDup').addEventListener('click',()=>{const c=sane(JSON.parse(JSON.stringify(B())));c.id=uid();c.name=(B().name+' copy').slice(0,60);S.bases[c.id]=c;switchBase(c.id)});
 $('#bDel').addEventListener('click',()=>{if(!confirm(`Delete "${B().name}"? This can't be undone. Export it first if you want a copy.`))return;delete S.bases[S.cur];if(!Object.keys(S.bases).length){const b=mkBase('My first base',20,20);S.bases[b.id]=b}switchBase(Object.keys(S.bases)[0])});
 $('#bUndo').addEventListener('click',undo);$('#bRedo').addEventListener('click',redo);
-$('#bExp').addEventListener('click',()=>{const b=B(),blob=new Blob([JSON.stringify({app:'megabase-builder:'+DESIGN.id,version:1,base:b},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(b.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'base')+'.megabase.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+$('#bExp').addEventListener('click',()=>{const b=B(),blob=new Blob([JSON.stringify({app:'megabase-builder:'+DESIGN.id,game:GID,version:1,base:b},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(b.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'base')+'.megabase.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
 $('#bImp').addEventListener('click',()=>$('#impFile').click());
-$('#impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result),b=sane(o&&o.base?o.base:o);if(!b)throw 0;b.id=uid();S.bases[b.id]=b;U.fit=true;switchBase(b.id)}catch(err){alert('That file is not a MegaBase Builder export.')}};rd.readAsText(f);e.target.value=''});
+$('#impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(o&&o.game&&o.game!=GID){alert('That file is a base for a different game ('+String(o.game).slice(0,30)+'). Open that game\'s builder to import it.');return}const b=sane(o&&o.base?o.base:o);if(!b)throw 0;b.id=uid();S.bases[b.id]=b;U.fit=true;switchBase(b.id)}catch(err){alert('That file is not a MegaBase Builder export.')}};rd.readAsText(f);e.target.value=''});
 function showTab(t){U.tab=t;$$('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v==t));$$('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+t))}
 $$('nav button').forEach(x=>x.addEventListener('click',()=>{showTab(x.dataset.v);if(x.dataset.v=='side')renderSide();if(x.dataset.v=='iso')renderIso()}));
 document.addEventListener('keydown',e=>{
@@ -1024,7 +1031,7 @@ function renderIso(){
  order.forEach(f=>{const z0=zOf(f),hf=f.height,depth=o=>{const[rx,ry]=rot(o.x+(o.w||1)/2,o.y+(o.h||1)/2);return rx+ry};
   const items=[];
   b.rooms.filter(r=>r.floor==f.id).forEach(r=>items.push({d:depth(r),svg:()=>{const col=`var(${TYPES[r.type][1]})`,hp=r.hp||hf,arch=r.type=='arch';
-    return`<g data-room="${r.id}" style="cursor:pointer"><title>${esc(r.name)} · ${r.w} × ${r.h} · ${hp} panels · ${MATS[matKey(b,r)][0]}</title>`+box(r.x,r.y,r.w,r.h,z0,z0+(arch?Math.min(hp,3):hp),col,r.open||f.roof,SK.has('room:'+r.id)?'var(--gold)':MATS[matKey(b,r)][3],arch?' stroke-dasharray="3 2"':'')+'</g>'}}));
+    return`<g data-room="${r.id}" style="cursor:pointer"><title>${esc(r.name)} · ${r.w} × ${r.h} · ${hp} ${V.units} · ${MATS[matKey(b,r)][0]}</title>`+box(r.x,r.y,r.w,r.h,z0,z0+(arch?Math.min(hp,3):hp),col,r.open||f.roof,SK.has('room:'+r.id)?'var(--gold)':MATS[matKey(b,r)][3],arch?' stroke-dasharray="3 2"':'')+'</g>'}}));
   b.stairs.filter(s=>{const sf=stairFloors(b,s);return sf&&(sf.lo.id==f.id)}).forEach(s=>{const sf=stairFloors(b,s),z1=zOf(sf.hi);items.push({d:depth(s)+.2,svg:()=>{
     const hi=s.dir,x0=s.x,x1=s.x+s.w,y0=s.y,y1=s.y+s.h;let p;
     if(hi=='N')p=[[x0,y1,z0],[x1,y1,z0],[x1,y0,z1],[x0,y0,z1]];else if(hi=='S')p=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z1],[x0,y1,z1]];else if(hi=='E')p=[[x0,y0,z0],[x0,y1,z0],[x1,y1,z1],[x1,y0,z1]];else p=[[x1,y0,z0],[x1,y1,z0],[x0,y1,z1],[x0,y0,z1]];
@@ -1044,6 +1051,7 @@ $('#iso').addEventListener('click',e=>{const r=e.target.closest('[data-room]');i
 $('#isowrap').addEventListener('wheel',e=>{e.preventDefault();U.iso.z=clamp(U.iso.z*(e.deltaY<0?1.12:1/1.12),.4,6);renderIso()},{passive:false});
 
 function renderAll(){normSel();renderBar();renderPlanControls();renderPlan();renderProps();renderObjects();renderSummary();renderSide();renderIso();renderFloors();renderDims();renderOrder();renderPrompt();renderAlert()}
+$$('[data-vocab]').forEach(e=>e.textContent=V[e.dataset.vocab]);$('#gameName').textContent=GAME.name;$('#gameNotice').textContent=GAME.notice;document.title='MegaBase Builder: Custom Base ('+GAME.name+')';
 loadColors();load();fixFloor();fit();renderPalette();renderAll();
 </script>
 </body></html>
